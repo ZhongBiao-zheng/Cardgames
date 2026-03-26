@@ -1,0 +1,41 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1a1a1a;
+  --bg2: #222;
+  --bg3: #2a2a2a;
+  --border: #444;
+  --border-light: #555;
+  --gold: #f0c060;
+  --red: #c0392b;
+  --green: #27ae60;
+  --blue: #79a;
+  --text: #e0e0e0;
+  --text-dim: #888;
+  --text-muted: #555;
+  --card-bg: #f5f0e8;
+  --card-trick: #e8e8f5;
+  --card-equip: #e8f0e8;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

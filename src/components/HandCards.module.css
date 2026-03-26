@@ -1,0 +1,137 @@
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.discardPrompt {
+  font-size: 12px;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.responsePrompt {
+  font-size: 12px;
+  color: var(--gold);
+}
+
+.confirmBtn {
+  padding: 4px 10px;
+  border: 1px solid var(--red);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--red);
+  font-size: 11px;
+}
+
+.cards {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 48px;
+  height: 68px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.1s, border-color 0.1s;
+  user-select: none;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.selected {
+  transform: translateY(-10px) !important;
+  border-color: var(--gold) !important;
+}
+
+.discardMark {
+  border-color: var(--red) !important;
+  opacity: 0.7;
+}
+
+.basicCard {
+  background: #f5f0e8;
+  color: #222;
+}
+
+.trickCard {
+  background: #e8e8f5;
+  color: #333;
+}
+
+.equipCard {
+  background: #e8f0e8;
+  color: #333;
+}
+
+.suit {
+  font-size: 9px;
+  position: absolute;
+  top: 3px;
+  left: 4px;
+}
+
+.cardName {
+  font-size: 12px;
+}
+
+.num {
+  font-size: 9px;
+  color: #666;
+  position: absolute;
+  bottom: 3px;
+  right: 4px;
+}
+
+.equipMenu {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg3);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+  min-width: 160px;
+  align-items: center;
+}
+
+.equipMenu p {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.equipMenu button {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.equipMenu button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}

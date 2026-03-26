@@ -1,0 +1,16 @@
+.log {
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--text-dim);
+  max-height: 80px;
+  overflow-y: auto;
+  line-height: 1.7;
+}
+
+.entry {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

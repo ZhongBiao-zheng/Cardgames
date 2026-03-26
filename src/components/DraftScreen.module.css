@@ -1,0 +1,199 @@
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  font-size: 22px;
+  color: var(--gold);
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.identities {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 13px;
+}
+
+.lord {
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+
+.spy {
+  color: var(--red);
+  border: 1px solid var(--red);
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+
+.section {
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.pool {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.generalCard {
+  width: 90px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  background: var(--bg3);
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: border-color 0.15s, background 0.15s;
+  min-height: 90px;
+  justify-content: center;
+}
+
+.selectable {
+  cursor: pointer;
+}
+
+.selectable:hover {
+  border-color: var(--gold);
+}
+
+.selectedCard {
+  border-color: var(--gold) !important;
+  background: #2a2500 !important;
+}
+
+.faceDown {
+  background: repeating-linear-gradient(
+    135deg, #222, #222 4px, #2a2a2a 4px, #2a2a2a 8px
+  );
+  cursor: default;
+}
+
+.picked {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.unknown {
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
+.genName {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--gold);
+}
+
+.genRole {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.genHp {
+  font-size: 11px;
+  color: var(--red);
+}
+
+.genSkills {
+  font-size: 9px;
+  color: var(--blue);
+  text-align: center;
+}
+
+.pickedBy {
+  font-size: 9px;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.actionBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--text-dim);
+  flex: 1;
+}
+
+.btn {
+  padding: 8px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  background: #2a2500;
+  color: var(--gold);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #3a3500;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.orderRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.orderCard {
+  width: 100px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  background: var(--bg3);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: grab;
+  transition: border-color 0.15s;
+}
+
+.orderCard:hover {
+  border-color: var(--gold);
+}
+
+.dragging {
+  opacity: 0.5;
+  border-color: var(--gold);
+}
+
+.orderNum {
+  font-size: 10px;
+  color: var(--text-muted);
+}
