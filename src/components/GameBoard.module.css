@@ -1,28 +1,111 @@
-.board {
-  max-width: 900px;
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-6px); }
+  40%  { transform: translateX(6px); }
+  60%  { transform: translateX(-4px); }
+  80%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes entrySkillIn {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  30%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  70%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+}
+
+.entrySkillOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.turnIntroOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.turnIntroText {
+  font-size: 56px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.9);
+  animation: entrySkillIn 1.2s ease-out forwards;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.turnIntroPlayer {
+  color: #f4f4f4;
+}
+
+.turnIntroOpponent {
+  color: #d84b4b;
+}
+
+.entrySkillText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 36px;
+  font-weight: bold;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(212,175,55,0.9), 0 2px 8px rgba(0,0,0,0.8);
+  white-space: nowrap;
+  animation: entrySkillIn 2.1s ease-in-out forwards;
+  letter-spacing: 2px;
+}
+
+.hit {
+  animation: shake 0.45s ease-in-out;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 12px;
+  background:
+    radial-gradient(circle at top, rgba(255, 215, 120, 0.05), transparent 36%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0));
+}
+
+.board {
+  flex: 1;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-height: 100vh;
+  gap: 14px;
+  min-width: 0;
 }
 
 .aiZone {
-  border: 1px dashed var(--border);
-  border-radius: 6px;
-  padding: 10px;
-  background: var(--bg2);
+  border: 1px solid rgba(121, 170, 204, 0.24);
+  border-radius: 18px;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(31, 39, 51, 0.92), rgba(23, 29, 37, 0.96));
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
 }
 
 .battlefield {
-  border: 1px dashed var(--border);
-  border-radius: 6px;
-  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 16px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 90px;
+  gap: 18px;
+  min-height: 122px;
+  background:
+    linear-gradient(180deg, rgba(40, 32, 22, 0.9), rgba(27, 23, 17, 0.96));
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
 }
 
 .deckInfo {
@@ -34,10 +117,10 @@
 }
 
 .deckPile {
-  width: 44px;
-  height: 60px;
+  width: 56px;
+  height: 76px;
   border: 1px solid var(--border-light);
-  border-radius: 4px;
+  border-radius: 10px;
   background: var(--bg3);
   display: flex;
   align-items: center;
@@ -47,8 +130,67 @@
 }
 
 .deckLabel {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-muted);
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(212,175,55,0.4); }
+  50%       { box-shadow: 0 0 14px rgba(212,175,55,0.9); }
+}
+
+.judgeFlipOverlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.judgeFlipOverlayClickable {
+  cursor: pointer;
+}
+
+.judgeFlipOverlayAuto {
+  cursor: default;
+}
+
+.judgeFlipLabel {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.judgeFlipCard {
+  width: 64px;
+  height: 90px;
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  background: #1a2a3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 1s ease-in-out infinite;
+  transition: transform 0.15s;
+}
+
+.judgeFlipCard:hover {
+  transform: scale(1.08);
+}
+
+.judgeFlipOverlayAuto .judgeFlipCard:hover {
+  transform: none;
+}
+
+.judgeFlipCardBack {
+  font-size: 28px;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.judgeFlipHint {
+  font-size: 11px;
+  color: var(--text-dim);
 }
 
 .turnInfo {
@@ -56,35 +198,24 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
 }
 
 .turnBadge {
+  font-size: 13px;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pendingBadge {
   font-size: 12px;
   color: var(--text-dim);
   border: 1px solid var(--border);
   padding: 3px 10px;
   border-radius: 3px;
-}
-
-.pendingBadge {
-  font-size: 12px;
-  color: var(--red);
-  border: 1px solid var(--red);
-  padding: 3px 10px;
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.passBtn {
-  font-size: 11px;
-  padding: 2px 8px;
-  border: 1px solid var(--red);
-  border-radius: 3px;
-  background: transparent;
-  color: var(--red);
 }
 
 .discardPile {
@@ -96,10 +227,10 @@
 }
 
 .topDiscard {
-  width: 44px;
-  height: 60px;
+  width: 56px;
+  height: 76px;
   border: 1px solid var(--border-light);
-  border-radius: 4px;
+  border-radius: 10px;
   background: #2a2020;
   display: flex;
   align-items: center;
@@ -111,33 +242,144 @@
 }
 
 .playerZone {
-  border: 1px solid var(--border-light);
-  border-radius: 6px;
-  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 16px;
   background: #1e1e1e;
   display: flex;
-  gap: 10px;
+  gap: 16px;
   align-items: flex-start;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
 }
 
 .actionBar {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 80px;
+  gap: 10px;
+  min-width: 110px;
+}
+
+.playBtn {
+  padding: 10px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: #2a2500;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.playBtn:hover {
+  background: #3a3500;
 }
 
 .endTurnBtn {
-  padding: 8px 12px;
+  padding: 10px 14px;
   border: 1px solid var(--red);
-  border-radius: 4px;
+  border-radius: 12px;
   background: transparent;
   color: var(--red);
   font-size: 12px;
+  cursor: pointer;
 }
 
 .endTurnBtn:hover {
   background: #2a0000;
+}
+
+.promptLabel {
+  font-size: 12px;
+  color: var(--gold);
+  text-align: left;
+  line-height: 1.6;
+}
+
+.pendingBadge {
+  font-size: 12px;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+
+@keyframes cardPlay {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(2.2); box-shadow: 0 0 20px rgba(212,175,55,0.8); }
+  70%  { transform: scale(2.2); box-shadow: 0 0 20px rgba(212,175,55,0.8); }
+  100% { transform: scale(1); }
+}
+
+.lastPlayedCard {
+  width: 66px;
+  height: 92px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  background: #f5f0e8;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 4px;
+  position: relative;
+  animation: cardPlay 1.2s ease-in-out;
+  z-index: 10;
+}
+
+.lastCardSuit {
+  font-size: 13px;
+  font-weight: bold;
+  position: absolute;
+  top: 3px;
+  left: 4px;
+}
+
+.lastCardName {
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.lastCardNum {
+  font-size: 11px;
+  position: absolute;
+  bottom: 3px;
+  right: 4px;
+}
+
+.lastDiscardedCard {
+  border-color: #888 !important;
+  opacity: 0.7;
+  background: #e8e8e8 !important;
+}
+
+.lastDiscardedCard::after {
+  content: '✕';
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: 10px;
+  color: #888;
+}
+
+.rightPanel {
+  width: 340px;
+  min-width: 340px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(26, 31, 39, 0.96), rgba(17, 21, 28, 0.98));
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: -12px 0 28px rgba(0, 0, 0, 0.18);
+}
+
+.cardDetailPanel {
+  padding: 24px 20px 28px;
 }
 
 .gameOver {
@@ -161,4 +403,100 @@
   background: #2a2500;
   color: var(--gold);
   font-size: 16px;
+  cursor: pointer;
+}
+
+.discardOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+
+.discardModal {
+  background: var(--bg3);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 18px;
+  max-width: 600px;
+  width: 90vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.discardModalTitle {
+  font-size: 14px;
+  color: var(--gold);
+  font-weight: bold;
+  text-align: center;
+}
+
+.discardModalCards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 55vh;
+}
+
+.discardModalCard {
+  width: 64px;
+  height: 88px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: #f5f0e8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.discardModalCard:hover {
+  border-color: var(--gold);
+}
+
+@media (max-width: 1180px) {
+  .layout {
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .rightPanel {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (max-width: 900px) {
+  .board {
+    padding: 14px;
+  }
+
+  .battlefield,
+  .playerZone {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .playerZone {
+    flex-direction: column;
+  }
+
+  .actionBar {
+    width: 100%;
+    min-width: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }

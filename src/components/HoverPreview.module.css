@@ -1,0 +1,106 @@
+.preview {
+  position: fixed;
+  z-index: 400;
+  width: min(280px, calc(100vw - 24px));
+  pointer-events: none;
+  border: 1px solid rgba(240, 192, 96, 0.5);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(33, 39, 49, 0.98), rgba(16, 20, 27, 0.98));
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  padding: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.cardContent,
+.generalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardMetaRow,
+.generalMeta,
+.skillTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.typeTag,
+.subtypeTag,
+.skillType {
+  border: 1px solid rgba(240, 192, 96, 0.35);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--gold);
+  background: rgba(240, 192, 96, 0.08);
+}
+
+.subtypeTag {
+  color: #c8d8ea;
+  border-color: rgba(121, 170, 204, 0.35);
+  background: rgba(121, 170, 204, 0.1);
+}
+
+.cardHeader {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.suit {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.cardName,
+.generalName {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff5d6;
+}
+
+.number {
+  font-size: 18px;
+  font-weight: 700;
+  color: #d6dee8;
+}
+
+.cardDesc,
+.skillDesc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #d4dae2;
+}
+
+.generalHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.generalMeta {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #b4c0cd;
+}
+
+.skillList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skillEntry {
+  border: 1px solid rgba(121, 170, 204, 0.25);
+  border-radius: 10px;
+  padding: 10px;
+  background: rgba(121, 170, 204, 0.08);
+}

@@ -1,11 +1,7 @@
+import type { MouseEvent } from 'react'
 import type { General, Card, GeneralId } from '../engine/types'
-import type { ActorRefFrom } from 'xstate'
-import type { gameMachine } from '../engine/GameMachine'
-import type { GameContext } from '../engine/types'
 import { GENERALS } from '../engine/generals'
 import styles from './GeneralPortrait.module.css'
-
-type GameActor = ActorRefFrom<typeof gameMachine>
 
 interface Props {
   general: General
@@ -15,30 +11,49 @@ interface Props {
   isActive: boolean
   weapon: Card | null
   armor: Card | null
+  judgeArea?: Card[]
   bench: GeneralId[]
   handCount: number
   faceDown?: boolean
-  actor?: GameActor
-  ctx?: GameContext
+  onFocus?: (general: General) => void
+  onSkillClick?: (skillId: string) => void
+  onEquipFocus?: (card: Card) => void
+  skillEnabled?: Record<string, boolean>
+  onHoverGeneral?: (general: General, event: MouseEvent<HTMLElement>) => void
+  onHoverCard?: (card: Card, event: MouseEvent<HTMLElement>) => void
+  onHoverEnd?: () => void
+  highlightedEquip?: 'weapon' | 'armor' | null
 }
 
 export default function GeneralPortrait({
   general, hp, maxHp, identity, isActive,
-  weapon, armor, bench, handCount, faceDown = false,
-  actor,
+  weapon, armor, judgeArea = [], bench, handCount, faceDown = false,
+  onFocus, onSkillClick, onEquipFocus, skillEnabled = {}, onHoverGeneral, onHoverCard, onHoverEnd,
+  highlightedEquip = null,
 }: Props) {
-  const hpPercent = (hp / maxHp) * 100
-  const hpColor = hpPercent > 50 ? '#27ae60' : hpPercent > 25 ? '#f39c12' : '#c0392b'
+  const hearts = Array.from({ length: maxHp }, (_, i) => i < hp)
 
   return (
-    <div className={[styles.portrait, isActive ? styles.active : ''].join(' ')}>
+    <div
+      className={[styles.portrait, isActive ? styles.active : ''].join(' ')}
+      onClick={() => onFocus?.(general)}
+      onMouseEnter={event => onHoverGeneral?.(general, event)}
+      onMouseLeave={onHoverEnd}
+      style={{ cursor: onFocus ? 'pointer' : 'default' }}
+    >
       {/* General info */}
       <div className={styles.generalInfo}>
         <div className={styles.name}>{general.name}</div>
-        <div className={styles.hpBar}>
-          <div className={styles.hpFill} style={{ width: `${hpPercent}%`, background: hpColor }} />
+        <div className={styles.hearts}>
+          {hearts.map((full, i) => (
+            <img
+              key={i}
+              src={full ? '/heart-full.svg' : '/heart-empty.svg'}
+              className={styles.heartIcon}
+              alt={full ? '♥' : '♡'}
+            />
+          ))}
         </div>
-        <div className={styles.hpText}>{hp}/{maxHp} ♥</div>
         <span className={[styles.identity, identity === 'lord' ? styles.lord : styles.spy].join(' ')}>
           {identity === 'lord' ? '主公' : '内奸'}
         </span>
@@ -46,30 +61,70 @@ export default function GeneralPortrait({
 
       {/* Skills */}
       <div className={styles.skills}>
-        {general.skills.map(skill => (
-          <button
-            key={skill.id}
-            className={styles.skillBtn}
-            title={skill.description}
-            onClick={() => actor?.send({ type: 'USE_SKILL', skillId: skill.id })}
-            disabled={!actor || skill.type === 'passive' || skill.type === 'entry'}
-          >
-            {skill.name}
-          </button>
-        ))}
+        {general.skills.map(skill => {
+          const isClickable = skill.type === 'active' && !!onSkillClick
+          const isEnabled = isClickable && (skillEnabled[skill.id] !== false)
+          return (
+            <button
+              key={skill.id}
+              className={[styles.skillBtn, isEnabled ? styles.skillActive : ''].join(' ')}
+              title={skill.description}
+              disabled={!isEnabled}
+              onClick={e => {
+                e.stopPropagation()
+                if (isEnabled) onSkillClick!(skill.id)
+              }}
+            >
+              {skill.name}
+            </button>
+          )
+        })}
       </div>
 
       {/* Equipment */}
       <div className={styles.equips}>
-        <div className={[styles.equipSlot, weapon ? styles.filled : ''].join(' ')}>
+        <div
+          className={[styles.equipSlot, weapon ? styles.filled : '', highlightedEquip === 'weapon' ? styles.equipActive : ''].join(' ')}
+          onClick={e => { e.stopPropagation(); weapon && onEquipFocus?.(weapon) }}
+          onMouseEnter={e => weapon && onHoverCard?.(weapon, e)}
+          onMouseLeave={onHoverEnd}
+          style={{ cursor: weapon && onEquipFocus ? 'pointer' : 'default' }}
+        >
           {weapon ? weapon.name : '武器'}
         </div>
-        <div className={[styles.equipSlot, armor ? styles.filled : ''].join(' ')}>
+        <div
+          className={[styles.equipSlot, armor ? styles.filled : '', highlightedEquip === 'armor' ? styles.equipActive : ''].join(' ')}
+          onClick={e => { e.stopPropagation(); armor && onEquipFocus?.(armor) }}
+          onMouseEnter={e => armor && onHoverCard?.(armor, e)}
+          onMouseLeave={onHoverEnd}
+          style={{ cursor: armor && onEquipFocus ? 'pointer' : 'default' }}
+        >
           {armor ? armor.name : '防具'}
         </div>
       </div>
 
-      {/* Hand count (for AI) or bench */}
+      {/* Judge area (乐不思蜀, 兵粮寸断) — shown sideways */}
+      {judgeArea.length > 0 && (
+        <div className={styles.judgeArea}>
+          {judgeArea.map(card => (
+            <div
+              key={card.id}
+              className={styles.judgeCard}
+              title={card.name}
+              onClick={e => {
+                e.stopPropagation()
+                onEquipFocus?.(card)
+              }}
+              onMouseEnter={e => onHoverCard?.(card, e)}
+              onMouseLeave={onHoverEnd}
+            >
+              {card.name}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Hand count (for AI) */}
       {faceDown && (
         <div className={styles.handCount}>手牌 ×{handCount}</div>
       )}

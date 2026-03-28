@@ -2,101 +2,187 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
+  min-width: 0;
 }
 
 .discardPrompt {
-  font-size: 12px;
-  color: var(--red);
+  font-size: 13px;
+  color: #f09186;
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .responsePrompt {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--gold);
+  padding: 10px 12px;
+  border: 1px solid rgba(240, 192, 96, 0.28);
+  border-radius: 12px;
+  background: rgba(240, 192, 96, 0.08);
 }
 
 .confirmBtn {
-  padding: 4px 10px;
+  padding: 6px 12px;
   border: 1px solid var(--red);
-  border-radius: 3px;
-  background: transparent;
-  color: var(--red);
-  font-size: 11px;
+  border-radius: 999px;
+  background: rgba(192, 57, 43, 0.12);
+  color: #f3b0a9;
+  font-size: 12px;
 }
 
 .cards {
   display: flex;
-  gap: 5px;
+  gap: 10px;
   flex-wrap: wrap;
+  align-items: flex-start;
 }
 
 .card {
-  width: 48px;
-  height: 68px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  width: 92px;
+  min-height: 134px;
+  border: 1px solid rgba(36, 36, 36, 0.26);
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 4px;
   font-size: 13px;
   font-weight: bold;
   cursor: pointer;
   position: relative;
-  transition: transform 0.1s, border-color 0.1s;
+  transition:
+    transform 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease,
+    opacity 0.14s ease,
+    filter 0.14s ease;
   user-select: none;
+  overflow: hidden;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-10px) scale(1.02);
   border-color: var(--gold);
+  box-shadow:
+    0 16px 30px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset;
 }
 
 .selected {
-  transform: translateY(-10px) !important;
+  transform: translateY(-12px) scale(1.03) !important;
   border-color: var(--gold) !important;
+  box-shadow:
+    0 0 0 2px rgba(240, 192, 96, 0.28),
+    0 18px 32px rgba(0, 0, 0, 0.35) !important;
 }
 
 .discardMark {
   border-color: var(--red) !important;
-  opacity: 0.7;
+  box-shadow:
+    0 0 0 2px rgba(192, 57, 43, 0.26),
+    0 12px 24px rgba(0, 0, 0, 0.26) !important;
+}
+
+.highlighted {
+  border-color: rgba(240, 192, 96, 0.95) !important;
+  box-shadow:
+    0 0 0 2px rgba(240, 192, 96, 0.3),
+    0 0 26px rgba(240, 192, 96, 0.24),
+    0 16px 32px rgba(0, 0, 0, 0.32) !important;
+}
+
+.disabled {
+  opacity: 0.42;
+  filter: grayscale(0.95);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+.disabled:hover {
+  transform: none;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .basicCard {
-  background: #f5f0e8;
+  background:
+    linear-gradient(180deg, #fbf4ea 0%, #f2dfc0 100%);
   color: #222;
 }
 
 .trickCard {
-  background: #e8e8f5;
+  background:
+    linear-gradient(180deg, #eef3fc 0%, #dce6f3 100%);
   color: #333;
 }
 
 .equipCard {
-  background: #e8f0e8;
+  background:
+    linear-gradient(180deg, #edf7ef 0%, #d8ecd7 100%);
   color: #333;
 }
 
-.suit {
-  font-size: 9px;
+.cardRibbon {
   position: absolute;
-  top: 3px;
-  left: 4px;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardType,
+.cardSubtype {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(30, 35, 40, 0.08);
+}
+
+.cardSubtype {
+  background: rgba(31, 41, 51, 0.08);
+}
+
+.suit {
+  font-size: 22px;
+  position: absolute;
+  top: 44px;
+  left: 10px;
+}
+
+.numTop {
+  position: absolute;
+  top: 48px;
+  right: 12px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .cardName {
-  font-size: 12px;
+  font-size: 18px;
+  line-height: 1.2;
+  text-align: center;
+  max-width: 68px;
+  word-break: break-all;
+  margin-top: 18px;
 }
 
 .num {
-  font-size: 9px;
-  color: #666;
+  font-size: 18px;
   position: absolute;
-  bottom: 3px;
-  right: 4px;
+  bottom: 10px;
+  right: 12px;
 }
 
 .equipMenu {
@@ -134,4 +220,27 @@
 .equipMenu button:hover {
   border-color: var(--gold);
   color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .card {
+    width: 78px;
+    min-height: 116px;
+    border-radius: 14px;
+  }
+
+  .cardName {
+    font-size: 15px;
+    max-width: 58px;
+  }
+
+  .suit {
+    font-size: 18px;
+    top: 42px;
+  }
+
+  .num,
+  .numTop {
+    font-size: 13px;
+  }
 }

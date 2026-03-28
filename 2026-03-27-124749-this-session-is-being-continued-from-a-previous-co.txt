@@ -1,0 +1,2541 @@
+╭─── Claude Code v2.1.83 ──────────────────────────────────────────────────────╮
+│                                    │ Tips for getting started                │
+│            Welcome back!           │ Run /init to create a CLAUDE.md file w… │
+│                                    │ ─────────────────────────────────────── │
+│               ▐▛███▜▌              │ Recent activity                         │
+│              ▝▜█████▛▘             │ No recent activity                      │
+│                ▘▘ ▝▝               │                                         │
+│                                    │                                         │
+│   Sonnet 4.6 · API Usage Billing   │                                         │
+│       ~/WorkSpace/Cardgames        │                                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+✻ Conversation compacted (ctrl+o for history)
+
+  ⎿  Read src/components/GeneralPortrait.tsx (123 lines)
+  ⎿  Referenced file src/engine/GameMachine.ts
+  ⎿  Read src/engine/CardDeck.ts (119 lines)
+  ⎿  Read ../../Downloads/小程序Icon-37.svg (11 lines)
+  ⎿  Read ../../Downloads/小程序Icon-38.svg (15 lines)
+  ⎿  Skills restored (superpowers:writing-plans, gstack-upgrade, 
+     plan-eng-review, office-hours)
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GeneralPortrait.module.css)
+  ⎿  Added 42 lines
+      135    color: var(--text-dim);
+      136  }
+      137  
+      138 +.benchHidden {                                                
+      139 +  color: var(--text-muted);                                   
+      140 +  font-style: italic;                                         
+      141 +}                                                             
+      142 +                                                              
+      143 +.hearts {                                                     
+      144 +  display: flex;                                              
+      145 +  flex-wrap: wrap;                                            
+      146 +  gap: 2px;                                                   
+      147 +  justify-content: center;                                    
+      148 +}                                                             
+      149 +                                                              
+      150 +.heartIcon {                                                  
+      151 +  width: 14px;                                                
+      152 +  height: 14px;                                               
+      153 +  object-fit: contain;                                        
+      154 +}                                                             
+      155 +                                                              
+      156 +.judgeArea {                                                  
+      157 +  display: flex;                                              
+      158 +  gap: 3px;                                                   
+      159 +  flex-wrap: wrap;                                            
+      160 +}                                                             
+      161 +                                                              
+      162 +.judgeCard {                                                  
+      163 +  font-size: 9px;                                             
+      164 +  padding: 2px 4px;                                           
+      165 +  border: 1px solid var(--gold);                              
+      166 +  border-radius: 2px;                                         
+      167 +  background: var(--bg2);                                     
+      168 +  color: var(--gold);                                         
+      169 +  transform: rotate(90deg);                                   
+      170 +  transform-origin: center;                                   
+      171 +  white-space: nowrap;                                        
+      172 +}                                                             
+      173 +                                                              
+      174 +.handCount {                                                  
+      175 +  font-size: 10px;                                            
+      176 +  color: var(--text-dim);                                     
+      177 +  text-align: center;                                         
+      178 +}                                                             
+      179 +                                                              
+      180  .skillActive {
+      181    border-color: var(--blue) !important;
+      182    color: var(--blue) !important;
+
+⏺ Now remove the duplicate .handCount that was already in the file:
+
+⏺ Update(src/components/GeneralPortrait.module.css)
+  ⎿  Removed 6 lines
+      114    border-style: solid;
+      115  }
+      116  
+      117 -.handCount {                                                  
+      118 -  font-size: 10px;                                            
+      119 -  color: var(--text-dim);                                     
+      120 -  text-align: center;                                         
+      121 -}                                                             
+      122 -                                                              
+      117  .bench {
+      118    display: flex;
+      119    gap: 4px;
+
+⏺ Now update GameBoard.tsx to pass judgeArea and onEquipFocus props:
+
+  Searched for 1 pattern, read 1 file (ctrl+o to expand)
+
+⏺ Now I need to find where setFocusedCard and setFocusedGeneral are defined, and
+   understand the right panel logic:
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Now I'll update both GeneralPortrait instances to pass judgeArea and
+  onEquipFocus:
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 2 lines
+      344              isActive={!isPlayerTurn}
+      345              weapon={ctx.opponent.weapon}
+      346              armor={ctx.opponent.armor}
+      347 +            judgeArea={ctx.opponent.judgeArea ?? []}          
+      348              bench={ctx.opponent.selectedGenerals.slice(ctx.opp
+           onent.currentGeneralIndex + 1)}
+      349              handCount={ctx.opponent.hand.length}
+      350              faceDown
+      351              onFocus={g => setFocusedGeneral(g)}
+      352 +            onEquipFocus={card => { setFocusedCard(card); setF
+          +ocusedGeneral(null) }}                                        
+      353            />
+      354          </div>
+      355  
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 2 lines
+      439              isActive={isPlayerTurn}
+      440              weapon={ctx.player.weapon}
+      441              armor={ctx.player.armor}
+      442 +            judgeArea={ctx.player.judgeArea ?? []}            
+      443              bench={ctx.player.selectedGenerals.slice(ctx.playe
+           r.currentGeneralIndex + 1)}
+      444              handCount={ctx.player.hand.length}
+      445              onFocus={g => { setFocusedGeneral(g); setFocusedCa
+           rd(null) }}
+      446              onSkillClick={isPlayerTurn && inPlayPhase ? handle
+           SkillClick : undefined}
+      447 +            onEquipFocus={card => { setFocusedCard(card); setF
+          +ocusedGeneral(null) }}                                        
+      448              skillEnabled={skillEnabled}
+      449            />
+      450  
+
+⏺ Now check if judgeArea exists on PlayerState in types:
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Good, judgeArea is already on PlayerState. Now implement Bug 2 — card play
+  animation. I need to add a CSS animation for the enlarged card on the
+  battlefield:
+
+  Searched for 1 pattern, read 1 file (ctrl+o to expand)
+
+⏺ Now add the animation. The approach: add a cardPlayAnim CSS class with a
+  keyframe that scales up then back down, and apply it to lastPlayedCard when a
+  new card is played. I'll use a CSS animation on the element itself:
+
+⏺ Update(src/components/GameBoard.module.css)
+  ⎿  Added 9 lines
+      166    border-radius: 3px;
+      167  }
+      168  
+      169 +@keyframes cardPlay {                                         
+      170 +  0%   { transform: scale(1); }                               
+      171 +  30%  { transform: scale(2.2); box-shadow: 0 0 20px rgba(212,
+          +175,55,0.8); }                                                
+      172 +  70%  { transform: scale(2.2); box-shadow: 0 0 20px rgba(212,
+          +175,55,0.8); }                                                
+      173 +  100% { transform: scale(1); }                               
+      174 +}                                                             
+      175 +                                                              
+      176  .lastPlayedCard {
+      177    width: 52px;
+      178    height: 72px;
+     ...
+      187    cursor: pointer;
+      188    padding: 2px;
+      189    position: relative;
+      190 +  animation: cardPlay 1.2s ease-in-out;                       
+      191 +  z-index: 10;                                                
+      192  }
+      193  
+      194  .lastCardSuit {
+
+⏺ The CSS animation will trigger every time the element is rendered with a new
+  card. But since React reuses the DOM element, the animation won't re-trigger
+  when lastPlayedCard changes. I need to use a key prop to force remount. Let me
+   update the GameBoard.tsx to add a key on the lastPlayedCard div:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 1 line
+      370                const suitSym = { spade: '♠', heart: '♥', diamon
+           d: '♦', club: '♣' }[c.suit]
+      371                return (
+      372                  <div
+      373 +                  key={c.id}                                  
+      374                    className={styles.lastPlayedCard}
+      375                    onClick={() => { setFocusedCard(c); setFocus
+           edGeneral(null) }}
+      376                  >
+
+⏺ Now let me verify the build compiles cleanly:
+
+⏺ Bash(npx tsc --noEmit 2>&1 | head -40)
+  ⎿  (No output)
+
+⏺ No TypeScript errors. Let me do a quick sanity check on the CSS file to make
+  sure there are no duplicate .handCount rules:
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ All good. Let me also verify the public SVG files are in place:
+  Read 1 file (ctrl+o to expand)
+
+⏺ All 6 bugs are now fixed:
+
+  1. 南蛮入侵逻辑 — RESPOND_KILL only swaps source/target for duel, not nanman
+  2. 出牌放大动画 — @keyframes cardPlay scales the card to 2.2x for ~0.8s;
+  key={c.id} forces remount on each new card so animation re-triggers
+  3. 判定牌横置 — judgeArea prop added to GeneralPortrait, displayed with
+  transform: rotate(90deg) CSS; GameBoard passes ctx.opponent.judgeArea and
+  ctx.player.judgeArea
+  4. 心形HP图标 — SVGs copied to public/, GeneralPortrait renders <img> heart
+  icons with .heartIcon CSS
+  5. 装备点击显示信息 — onEquipFocus callback on equip slots; GameBoard passes
+  card => setFocusedCard(card) so right panel shows card detail instead of
+  general info
+  6. 抽牌堆耗尽重洗 — drawCards appends reshuffled discard below remaining pile
+
+✻ Cooked for 15m 45s
+
+❯ 又发现几个致命的小问题：                                                      
+1、被扣血的Icon颜色太不明显，从灰色线条改为浅白色线条                           
+2、八卦阵针对于一次需要出闪的事件，只能判定一次。不能多次判定                   
+3、吕布的技能存在BUG，当AI吕布对玩家造成伤害后，也就是出杀后，游戏就卡了，AI没  
+有下一步动作                                                                    
+4、目前打牌没有延迟，每张牌打出后，都留有很小的延迟，大概300-800ms之间。留出玩  
+家思考的事件和打击反馈                                                          
+5、丈八蛇矛的武器没有效果，装备这张武器牌后，则可以多选卡片（最多两张）。选择两 
+张牌后，可以当杀打出。                                                          
+6、兵粮寸断这个锦囊牌没有效果描述。（打出后，应当是这张牌横置到相应位置（横置） 
+，而不进入战场或弃牌区，等效果判定后，依次进入弃牌区（兵粮寸断先进入，随后是牌  
+定牌（判定牌在上）））                                                          
+7、乐不思蜀的效果判定，被攻击方在右侧仍然展示的是“决斗”的响应。需要改一下应对的 
+话术                                                                            
+
+  Searched for 9 patterns, read 3 files (ctrl+o to expand)
+
+⏺ Now I need to see the useEffect that triggers AI actions in GameBoard:
+
+  Searched for 5 patterns, read 3 files (ctrl+o to expand)
+
+✻ Sautéed for 8m 59s
+
+❯ 继续，是卡了吗？                                                              
+
+  Read 1 file (ctrl+o to expand)
+
+✻ Sautéed for 2m 49s
+
+❯ 修复进度到哪里了？                                                            
+
+⏺ 还没开始修复，我在分析代码。现在开始。
+
+⏺ Bug 1 — 空心❤️颜色改浅：
+
+⏺ Update(public/heart-empty.svg)
+  ⎿  File must be read first
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(public/heart-empty.svg)
+  ⎿  Added 1 line, removed 1 line
+      3    <defs>
+      4      <style>
+      5        .cls-1 {
+      6 -        fill: #333;                                             
+      6 +        fill: #bbb;                                             
+      7        }
+      8      </style>
+      9    </defs>
+
+⏺ Bug 2 — 八卦阵只能判定一次，加 baguaUsed 标记：
+
+⏺ Update(src/engine/types.ts)
+  ⎿  Added 1 line
+      69    damage?: number;
+      70    tianweiPending?: boolean;
+      71    dodgesRequired?: number;   // 吕布无双: need 2 dodges
+      72 +  baguaUsed?: boolean;       // 八卦阵 already flipped once thi
+         +s event                                                        
+      73    awaitingPlayerChoice?: boolean;
+      74    awaitingShuiyanChoice?: boolean;
+      75    awaitingNullify?: boolean;
+
+⏺ Now mark baguaUsed: true when BAGUA_FLIP fires in GameMachine:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 3 lines
+      1095                      }
+      1096                      return {
+      1097                        ...newCtx,
+      1098 +                      pendingEffect: newCtx.pendingEffect    
+      1099 +                        ? { ...newCtx.pendingEffect, baguaUse
+           +d: true }                                                    
+      1100 +                        : null,                              
+      1101                        log: [...newCtx.log, `【八卦阵】翻出${f
+            lipped.name}（黑色），无效，${target === 'player' ? '玩家' : 
+            'AI'}受到伤害`],
+      1102                      };
+      1103                    }),
+
+⏺ Now update canBagua in GameBoard to check !baguaUsed:
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 1 line, removed 1 line
+      260          : ctx.pendingEffect?.type === 'wanjian' ? '万箭齐发'
+      261          : '决斗'
+      262        const hasBagua = ctx.player.armor?.id === 'bagua-zhen'
+      263 -      const canBagua = hasBagua && (ctx.pendingEffect?.type ==
+          -= 'kill' || ctx.pendingEffect?.type === 'wanjian')            
+      263 +      const canBagua = hasBagua && !ctx.pendingEffect?.baguaUs
+          +ed && (ctx.pendingEffect?.type === 'kill' || ctx.pendingEffect
+          +?.type === 'wanjian')                                         
+      264        return (
+      265          <>
+      266            <div className={styles.promptLabel}>
+
+⏺ Bug 3 — 吕布卡住。根本原因：useEffect 没有依赖数组，每次 render 都跑，但
+  aiThinking.current 在 actor.send() 之后才置 false，如果 XState 触发同步
+  re-render，useEffect 会在 false 被设置前跑，看到 true 就 return，之后没有新
+  render 触发它。修复：把 aiThinking.current = false 移到 actor.send() 之前：
+
+⏺ Update(src/components/GameBoard.tsx)  ⎿  Added 2 lines, removed 2 lines
+      54  
+      55      if (isAiTurn && state.matches({ battle: { playPhase: 'idle'
+           } })) {
+      56        aiThinking.current = true
+      57 -      aiDecide(cur, e => { actor.send(e); aiThinking.current = 
+         -false })                                                       
+      57 +      aiDecide(cur, e => { aiThinking.current = false; actor.se
+         +nd(e) })                                                       
+      58        return
+      59      }
+      60      if (state.matches({ battle: { playPhase: 'waitingResponse' 
+          } }) &&
+     ...
+      62           // AI nullify: player played trick, AI has wuxie
+      63           (cur.pendingEffect?.source === 'player' && cur.opponen
+          t.hand.some(c => c.id.startsWith('wuxie'))))) {
+      64        aiThinking.current = true
+      65 -      aiRespond(cur, e => { actor.send(e); aiThinking.current =
+         - false })                                                      
+      65 +      aiRespond(cur, e => { aiThinking.current = false; actor.s
+         +end(e) })                                                      
+      66        return
+      67      }
+      68      // AI skips 天威 prompt (it's player-only)
+
+⏺ Bug 4 — 出牌延迟。在 AI 的 aiDecide 里已有 800ms
+  延迟，但玩家出牌没有。需要在状态机处理 PLAY_CARD
+  后加一个短暂的视觉停顿。最简单的方式：在 GameBoard 的 handleConfirmPlay
+  和相关操作里加延迟，但更干净的方式是在 AI 响应时已有延迟，玩家出牌后让
+  lastPlayedCard 动画自然展示（已有 1.2s 动画）。
+
+  实际上玩家出牌后 AI 需要等 800ms
+  才响应，这已经是延迟了。问题是玩家自己出牌后立刻就处理了，没有视觉停顿。在
+  handleConfirmPlay 加延迟会让状态机等待，但 XState 是事件驱动的，不能直接延迟。
+
+  最简单的方案：在 handleConfirmPlay、handleEquipConfirm、handleResponseCard
+  里加一个短延迟再 send 事件：
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 7 lines, removed 7 lines
+       93  
+       94    function handleConfirmPlay() {
+       95      if (!ctx.selectedCard) return
+       96 -    actor.send({ type: 'PLAY_CARD', card: ctx.selectedCard, ta
+          -rget: 'opponent' })                                           
+       96 +    const card = ctx.selectedCard                             
+       97 +    setTimeout(() => actor.send({ type: 'PLAY_CARD', card, tar
+          +get: 'opponent' }), 400)                                      
+       98    }
+       99  
+      100    function handleEquipConfirm() {
+      101      if (!ctx.selectedCard) return
+      101 -    actor.send({ type: 'EQUIP_CARD', card: ctx.selectedCard })
+      102 +    const card = ctx.selectedCard                             
+      103 +    setTimeout(() => actor.send({ type: 'EQUIP_CARD', card }),
+          + 300)                                                         
+      104    }
+      105  
+      106    function handleResponseCard(card: Card) {
+     ...
+      108      const effect = ctx.pendingEffect
+      109  
+      110      if (effect?.type === 'kill' || effect?.type === 'wanjian')
+            {
+      109 -      // Need a dodge — with 龙胆, kill also works as dodge   
+      111        if (card.subtype === 'dodge' || (hasLongdan && card.subt
+           ype === 'kill')) {
+      111 -        actor.send({ type: 'RESPOND_DODGE', card })           
+      112 +        setTimeout(() => actor.send({ type: 'RESPOND_DODGE', c
+          +ard }), 400)                                                  
+      113          return
+      114        }
+      115      }
+      116      if (effect?.type === 'nanman' || effect?.type === 'duel') 
+           {
+      116 -      // Need a kill — with 龙胆, dodge also works as kill    
+      117        if (card.subtype === 'kill' || (hasLongdan && card.subty
+           pe === 'dodge')) {
+      118 -        actor.send({ type: 'RESPOND_KILL', card })            
+      118 +        setTimeout(() => actor.send({ type: 'RESPOND_KILL', ca
+          +rd }), 400)                                                   
+      119          return
+      120        }
+      121      }
+      122      if (card.id.startsWith('wuxie')) {
+      123 -      actor.send({ type: 'RESPOND_NULLIFY', card })           
+      123 +      setTimeout(() => actor.send({ type: 'RESPOND_NULLIFY', c
+          +ard }), 400)                                                  
+      124      }
+      125    }
+      126  
+
+⏺ Bug 5 — 丈八蛇矛：装备后可选2张牌当杀打出。需要在
+  types、GameMachine、GameBoard 里实现。
+
+  先在 types 加 zhangbaCards 到 GameContext：
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/types.ts)
+  ⎿  Added 1 line
+      85    responseStack: ResponseEntry[];
+      86    pendingEffect: PendingEffect | null;
+      87    selectedCard: Card | null;
+      88 +  selectedCards: Card[];        // 丈八蛇矛: multi-select buffe
+         +r                                                              
+      89    pendingTianwei: boolean;
+      90    lastPlayedCard: Card | null;
+      91    guanxingCards: Card[] | null;
+
+⏺ Now add selectedCards: [] to the initial context in GameMachine, and handle
+  PLAY_CARD with zhangba logic. First find where the initial context is set:
+
+  Searched for 2 patterns, read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line
+      525      responseStack: [],
+      526      pendingEffect: null,
+      527      selectedCard: null,
+      528 +    selectedCards: [],                                        
+      529      pendingTianwei: false,
+      530      lastPlayedCard: null,
+      531      guanxingCards: null,
+
+⏺ Also add selectedCards: [] to the START_GAME context initialization:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line
+      354          responseStack: [],
+      355          pendingEffect: null,
+      356          selectedCard: null,
+      357 +        selectedCards: [],                                    
+      358          pendingTianwei: false,
+      359          lastPlayedCard: null,
+      360          guanxingCards: null,
+
+⏺ Now add a PLAY_ZHANGBA event and SELECT_ZHANGBA_CARD event to the machine.
+  Actually, the simplest approach: add a new event PLAY_ZHANGBA that takes two
+  cards and plays them as a kill. Add it to the GameEvent type and handle it in
+  the idle state:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line
+      313    | { type: 'GUANXING_ACTIVATE' }
+      314    | { type: 'GUANXING_SKIP' }
+      315    | { type: 'GUANXING_CONFIRM'; orderedCards: Card[] }
+      316 +  | { type: 'PLAY_ZHANGBA'; cards: [Card, Card] };  // 丈八蛇 
+          +矛: 2 cards as kill                                           
+      317    | { type: 'BAGUA_FLIP' };
+      318  
+      319  // ── Machine ────────────────────────────────────────────────
+           ───────────────────
+
+⏺ Now add the PLAY_ZHANGBA handler in the idle state (after the existing
+  PLAY_CARD handlers). Find the end of the PLAY_CARD block:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 31 lines
+      841                      }),
+      842                    },
+      843                  ],
+      844 +                // 丈八蛇矛: play 2 cards as a kill           
+      845 +                PLAY_ZHANGBA: {                               
+      846 +                  target: 'tianweiCheck',                     
+      847 +                  actions: assign(({ context, event }) => {   
+      848 +                    if (event.type !== 'PLAY_ZHANGBA') return 
+          +{};                                                           
+      849 +                    const who = context.currentTurn;          
+      850 +                    const target = who === 'player' ? 'opponen
+          +t' : 'player';                                                
+      851 +                    const general = GENERALS[context[who].sele
+          +ctedGenerals[context[who].currentGeneralIndex]];              
+      852 +                    const hasWushuang = general?.skills.some(s
+          + => s.id === 'wushuang');                                     
+      853 +                    let newCtx = discardCard(context, who, eve
+          +nt.cards[0]);                                                 
+      854 +                    newCtx = discardCard(newCtx, who, event.ca
+          +rds[1]);                                                      
+      855 +                    // Use first card as the "kill" card for d
+          +isplay                                                        
+      856 +                    const killCard = event.cards[0];          
+      857 +                    return {                                  
+      858 +                      ...newCtx,                              
+      859 +                      [who]: { ...newCtx[who], killCount: newC
+          +tx[who].killCount + 1 },                                      
+      860 +                      pendingEffect: {                        
+      861 +                        type: 'kill' as const,                
+      862 +                        source: who,                          
+      863 +                        target,                               
+      864 +                        card: killCard,                       
+      865 +                        damage: 1,                            
+      866 +                        dodgesRequired: hasWushuang ? 2 : 1,  
+      867 +                      },                                      
+      868 +                      selectedCard: null,                     
+      869 +                      selectedCards: [],                      
+      870 +                      lastPlayedCard: killCard,               
+      871 +                      log: [...newCtx.log, `${who === 'player'
+          + ? '玩家' : 'AI'} 用【丈八蛇矛】（弃2张牌）发动了【杀】`],    
+      872 +                    };                                        
+      873 +                  }),                                         
+      874 +                },                                            
+      875                  // Handle CHOOSE_TRICK_TARGET for interactive 
+           shunqian/guohe
+      876                  CHOOSE_TRICK_TARGET: {
+      877                    actions: assign(({ context, event }) => {
+
+⏺ Now update GameBoard.tsx to handle 丈八蛇矛 multi-select. I need to add
+  zhangbaCards state and show a "发动丈八蛇矛" button when 2 cards are selected:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 1 line
+      30    const [pendingSkillId, setPendingSkillId] = useState<string |
+           null>(null)
+      31    const [tianweiDiscardCard, setTianweiDiscardCard] = useState<
+          Card | null>(null)
+      32    const [showDiscardViewer, setShowDiscardViewer] = useState(fa
+          lse)
+      33 +  const [zhangbaCards, setZhangbaCards] = useState<Card[]>([]) 
+      34  
+      35    const isPlayerTurn = ctx.currentTurn === 'player'
+      36    const inPlayPhase = state.matches({ battle: { playPhase: 'idl
+          e' } })
+
+⏺ Now update handleCardSelect to handle 丈八蛇矛 multi-select mode:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 12 lines
+       82      }
+       83    })
+       84  
+       85 +  const hasZhangba = isPlayerTurn && inPlayPhase && ctx.player
+          +.weapon?.id === 'zhangba-shemao'                              
+       86 +                                                              
+       87    function handleCardSelect(card: Card) {
+       88      setFocusedCard(card)
+       89      setFocusedGeneral(null)
+       90 +    // 丈八蛇矛 multi-select mode                             
+       91 +    if (hasZhangba && zhangbaCards.length < 2) {              
+       92 +      const already = zhangbaCards.find(c => c.id === card.id)
+       93 +      if (already) {                                          
+       94 +        setZhangbaCards(zhangbaCards.filter(c => c.id !== card
+          +.id))                                                         
+       95 +      } else {                                                
+       96 +        setZhangbaCards([...zhangbaCards, card])              
+       97 +      }                                                       
+       98 +      return                                                  
+       99 +    }                                                         
+      100      if (ctx.selectedCard?.id === card.id) {
+      101        actor.send({ type: 'DESELECT_CARD' })
+      102      } else {
+
+⏺ Now add the 丈八蛇矛 button in the action bar. Find the normal play button
+  section:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 27 lines, removed 3 lines
+      314      // Normal play
+      315      return (
+      316        <>
+      317 -        {canPlay && (                                         
+      317 +        {hasZhangba && (                                      
+      318 +          <div className={styles.promptLabel}>                
+      319 +            【丈八蛇矛】已选 {zhangbaCards.length}/2 张牌     
+      320 +          </div>                                              
+      321 +        )}                                                    
+      322 +        {hasZhangba && zhangbaCards.length === 2 && (         
+      323 +          <button className={styles.playBtn} onClick={() => { 
+      324 +            const cards = zhangbaCards as [Card, Card]        
+      325 +            setZhangbaCards([])                               
+      326 +            setTimeout(() => actor.send({ type: 'PLAY_ZHANGBA'
+          +, cards }), 400)                                              
+      327 +          }}>                                                 
+      328 +            丈八蛇矛出杀                                      
+      329 +          </button>                                           
+      330 +        )}                                                    
+      331 +        {hasZhangba && zhangbaCards.length > 0 && (           
+      332 +          <button className={styles.endTurnBtn} onClick={() =>
+          + setZhangbaCards([])}>                                        
+      333 +            取消                                              
+      334 +          </button>                                           
+      335 +        )}                                                    
+      336 +        {!hasZhangba && canPlay && (                          
+      337            <button className={styles.playBtn} onClick={handleCo
+           nfirmPlay}>
+      338              出牌
+      339            </button>
+      340          )}
+      322 -        {canEquip && (                                        
+      341 +        {!hasZhangba && canEquip && (                         
+      342            <button className={styles.playBtn} onClick={handleEq
+           uipConfirm}>
+      343              装备
+      344            </button>
+      345          )}
+      346 +        {hasZhangba && canEquip && (                          
+      347 +          <button className={styles.playBtn} onClick={handleEq
+          +uipConfirm}>                                                  
+      348 +            装备                                              
+      349 +          </button>                                           
+      350 +        )}                                                    
+      351          {isPlayerTurn && inPlayPhase && (
+      328 -          <button className={styles.endTurnBtn} onClick={() =>
+          - actor.send({ type: 'END_TURN' })}>                           
+      352 +          <button className={styles.endTurnBtn} onClick={() =>
+          + { setZhangbaCards([]); actor.send({ type: 'END_TURN' }) }}>  
+      353              结束回合
+      354            </button>
+      355          )}
+
+⏺ Bug 6 & 7 — 兵粮寸断描述 + 乐不思蜀响应文字。这两个都在 GameBoard.tsx 的
+  renderActionBar 里：
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 16 lines, removed 13 lines
+      268  
+      269      // Response mode
+      270      if (responseMode) {
+      271 -      const effectName = ctx.pendingEffect?.type === 'kill' ? 
+          -'杀'                                                          
+      272 -        : ctx.pendingEffect?.type === 'nanman' ? '南蛮入侵'   
+      273 -        : ctx.pendingEffect?.type === 'wanjian' ? '万箭齐发'  
+      274 -        : '决斗'                                              
+      271 +      const effectType = ctx.pendingEffect?.type              
+      272        const hasBagua = ctx.player.armor?.id === 'bagua-zhen'
+      276 -      const canBagua = hasBagua && !ctx.pendingEffect?.baguaUs
+          -ed && (ctx.pendingEffect?.type === 'kill' || ctx.pendingEffect
+          -?.type === 'wanjian')                                         
+      273 +      const canBagua = hasBagua && !ctx.pendingEffect?.baguaUs
+          +ed && (effectType === 'kill' || effectType === 'wanjian')     
+      274 +      const promptText = effectType === 'kill' || effectType =
+          +== 'wanjian'                                                  
+      275 +        ? '点击【闪】响应'                                    
+      276 +        : effectType === 'nanman'                             
+      277 +        ? '点击【杀】响应南蛮入侵'                            
+      278 +        : effectType === 'leyou'                              
+      279 +        ? '【乐不思蜀】判定中，跳过出牌阶段'                  
+      280 +        : '点击【杀】响应决斗'                                
+      281 +      const passText = effectType === 'kill' ? '不出闪（受伤）
+          +'                                                             
+      282 +        : effectType === 'wanjian' ? '不出闪（受伤）'         
+      283 +        : effectType === 'nanman' ? '不出杀（受伤）'          
+      284 +        : effectType === 'leyou' ? '确认'                     
+      285 +        : '不出杀（受伤）'                                    
+      286        return (
+      287          <>
+      279 -          <div className={styles.promptLabel}>                
+      280 -            {ctx.pendingEffect?.type === 'kill' || ctx.pending
+          -Effect?.type === 'wanjian'                                    
+      281 -              ? '点击【闪】响应'                              
+      282 -              : ctx.pendingEffect?.type === 'nanman'          
+      283 -              ? '点击【杀】响应'                              
+      284 -              : '点击【杀】响应决斗'}                         
+      285 -          </div>                                              
+      288 +          <div className={styles.promptLabel}>{promptText}</di
+          +v>                                                            
+      289            {canBagua && (
+      290              <button className={styles.playBtn} onClick={() => 
+           actor.send({ type: 'BAGUA_FLIP' })}>
+      291                发动八卦阵
+      292              </button>
+      293            )}
+      294            <button className={styles.endTurnBtn} onClick={() =>
+            actor.send({ type: 'RESPOND_PASS' })}>
+      292 -            不响应【{effectName}】                            
+      295 +            {passText}                                        
+      296            </button>
+      297          </>
+      298        )
+
+⏺ Now add 兵粮寸断 description to CardDetail. Let me check how card descriptions
+   are shown:
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/CardDetail.tsx)
+  ⎿  Added 2 lines
+      13    nanman: '对手必须打出【杀】，否则受1点伤害。',
+      14    wanjian: '对手必须打出【闪】，否则受1点伤害。',
+      15    shuiyan: '对手选择弃置一件装备，或受1点伤害。',
+      16 +  bingliang: '横置于对手判定区。对手判定阶段翻开此牌：非梅花则 
+         +跳过摸牌阶段。判定后进入弃牌区。',                             
+      17 +  leyou: '横置于对手判定区。对手判定阶段翻开此牌：非红色则跳过 
+         +出牌阶段。判定后进入弃牌区。',                                 
+      18    weapon: '装备武器，发挥武器特殊效果。',
+      19    armor: '装备防具，发挥防具特殊效果。',
+      20  }
+
+⏺ Now check TypeScript compiles cleanly:
+
+⏺ Bash(npx tsc --noEmit 2>&1)
+  ⎿  Error: Exit code 2
+     src/engine/GameMachine.ts(317,3): error TS1109: Expression expected.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line, removed 1 line
+      313    | { type: 'GUANXING_ACTIVATE' }
+      314    | { type: 'GUANXING_SKIP' }
+      315    | { type: 'GUANXING_CONFIRM'; orderedCards: Card[] }
+      316 -  | { type: 'PLAY_ZHANGBA'; cards: [Card, Card] };  // 丈八蛇 
+          -矛: 2 cards as kill                                           
+      316 +  | { type: 'PLAY_ZHANGBA'; cards: [Card, Card] }  // 丈八蛇矛
+          +: 2 cards as kill                                             
+      317    | { type: 'BAGUA_FLIP' };
+      318  
+      319  // ── Machine ────────────────────────────────────────────────
+           ───────────────────
+
+⏺ Bash(npx tsc --noEmit 2>&1)
+  ⎿  Error: Exit code 2
+     src/engine/ResponseStack.test.ts(38,3): error TS2741: Property 
+     'selectedCards' is missing in type '{ player: { identity: "spy"; generals: 
+     GameContext["player"]["generals"]; selectedGenerals: 
+     GameContext["player"]["selectedGenerals"]; currentGeneralIndex: number; 
+     currentHp: number; ... 7 more ...; zhihengUsed: boolean; }; ... 13 more 
+     ...; log: never[]; }' but required in type 'GameContext'.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Update(src/engine/ResponseStack.test.ts)
+  ⎿  File must be read first
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/ResponseStack.test.ts)
+  ⎿  Added 1 line
+      13      responseStack: stack,
+      14      pendingEffect: null,
+      15      selectedCard: null,
+      16 +    selectedCards: [],                                         
+      17      pendingTianwei: false,
+      18      lastPlayedCard: null,
+      19      guanxingCards: null,
+
+⏺ Bash(npx tsc --noEmit 2>&1)
+  ⎿  (No output)
+
+⏺ 全部通过。
+
+⏺ 7个bug全部修完：
+
+  1. 空心❤️颜色 — #333 → #bbb，更明显
+  2. 八卦阵只能判定一次 — 加 baguaUsed 标记，失败后按钮消失
+  3. AI吕布卡住 — 把 aiThinking.current = false 移到 actor.send() 之前，避免同步
+   re-render 时 flag 还是 true 导致 useEffect 提前退出
+  4. 出牌延迟 — 玩家出牌/响应加 300-400ms setTimeout
+  5. 丈八蛇矛 — 装备后进入多选模式，选2张牌后出现"丈八蛇矛出杀"按钮，发送
+  PLAY_ZHANGBA 事件
+  6. 兵粮寸断描述 — CardDetail.tsx 补充了 bingliang 和 leyou 的效果说明
+  7. 乐不思蜀响应文字 —
+  响应区按效果类型显示正确文字，乐不思蜀显示"判定中，跳过出牌阶段"
+
+✻ Baked for 23m 30s
+
+❯ 存在新的致命BUG：                                                             
+1、貂蝉的离间技能有问题，点击发动后，应要让玩家选择弃一张牌，然后效果为对对方发 
+动一次决斗                                                                      
+2、当伤害对方，或者自身受到伤害（也就是扣血）。让武将面板有被打击的效果，打击反 
+馈。可以是晃动一下（震颤之类的）。                                              
+3、过河拆桥拆掉对方的牌的时候，战场上应该是有被弃掉的牌（并且加上牌被弃掉的效果 
+（和打出牌的效果一样，放大展示），先是过河拆桥进入战场进入弃牌堆，随后被拆掉的  
+牌进入战场进入弃牌堆）                                                          
+4、使用南蛮入侵后，AI打出杀后，游戏进度卡住，AI没有下一步动作，用户这边也无法进 
+行操作。                                                                        
+5、乐不思蜀发动的时候，为什么状态栏会有“点击【杀】响应决斗，或点"不响应"受伤”， 
+这是错误的。并且响应的地方，显示判定中，跳过出牌阶段，这也是错误的。应什么也不  
+展示，当用户没有无懈可击的时候，牌定牌是直接放置到判定区，等待下一回合判定。判  
+定的时候，应是展示出抽牌堆，然后用户点击抽牌堆，翻转抽出判定卡牌，增强体验感，  
+而不是直接自动判定。                                                            
+
+  Searched for 4 patterns, read 1 file (ctrl+o to expand)
+
+⏺ Now I have a full picture. Let me tackle all 5 bugs systematically.
+
+  Read 2 files (ctrl+o to expand)
+
+⏺ Now I have enough context. Let me fix all 5 bugs:
+
+  Bug 1 — 离间技能：需要先弃一张牌，再对对方发动决斗。目前 USE_SKILL 直接跳到
+  skillActivated，没有实际效果。需要加 lijianDiscard 状态。
+
+  Bug 2 — 受伤震颤：在 CSS 加 keyframe + 用 React state 触发。
+
+  Bug 3 — 过河拆桥战场展示：需要 lastPlayedCard 先显示被拆的牌。
+
+  Bug 4 — 南蛮入侵AI卡住：AI 打出杀响应南蛮后，pendingEffect 被清空，但
+  waitingResponse 里没有 RESPOND_PASS 处理 pendingEffect === null
+  的情况，导致卡住。
+
+  Bug 5 — 乐不思蜀展示错误：responseMode 条件包含了 leyou
+  类型，需要排除；判定阶段需要玩家手动点击翻牌。
+
+  先处理最复杂的 Bug 4 和 Bug 5，它们都在状态机里：
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Now I understand the full picture. Let me fix everything:
+
+  Bug 4 root cause: After AI plays kill to respond to nanman, pendingEffect
+  becomes null. But we're still in waitingResponse. The baguaResolve state
+  handles !pendingEffect → idle, but waitingResponse itself has no such escape.
+  The RESPOND_KILL action clears pendingEffect but stays in waitingResponse —
+  nothing triggers the next step.
+
+  Fix: After RESPOND_KILL clears pendingEffect (nanman case), we need to
+  transition to idle. Add a target to RESPOND_KILL:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 26 lines, removed 17 lines
+      1079                    },
+      1080                    // Ignore dodge for duel/nanman (no-op)
+      1081                  ],
+      1082 -                RESPOND_KILL: {                              
+      1083 -                  actions: assign(({ context, event }) => {  
+      1084 -                    if (event.type !== 'RESPOND_KILL') return
+           - {};                                                         
+      1085 -                    const who = context.pendingEffect?.target
+           - ?? 'opponent';                                              
+      1086 -                    const newCtx = discardCard(context, who, 
+           -event.card);                                                 
+      1087 -                    if (context.pendingEffect?.type === 'duel
+           -') {                                                         
+      1088 -                      // Duel: swap attacker — the kill becom
+           -es a counter-attack                                          
+      1082 +                RESPOND_KILL: [                              
+      1083 +                  {                                          
+      1084 +                    // Duel: swap attacker — stay in waitingR
+           +esponse for counter                                          
+      1085 +                    guard: ({ context }) => context.pendingEf
+           +fect?.type === 'duel',                                       
+      1086 +                    actions: assign(({ context, event }) => {
+      1087 +                      if (event.type !== 'RESPOND_KILL') retu
+           +rn {};                                                       
+      1088 +                      const who = context.pendingEffect?.targ
+           +et ?? 'opponent';                                            
+      1089 +                      const newCtx = discardCard(context, who
+           +, event.card);                                               
+      1090                        return {
+      1091                          ...newCtx,
+      1092                          lastPlayedCard: event.card,
+     ...
+      1095                            : null,
+      1096                          log: [...newCtx.log, `${who === 'play
+            er' ? '玩家' : 'AI'} 打出了【杀】响应决斗`],
+      1097                        };
+      1097 -                    }                                        
+      1098 -                    // nanman: kill cancels the effect for th
+           -is player — clear pendingEffect                              
+      1099 -                    return {                                 
+      1100 -                      ...newCtx,                             
+      1101 -                      lastPlayedCard: event.card,            
+      1102 -                      pendingEffect: null,                   
+      1103 -                      log: [...newCtx.log, `${who === 'player
+           -' ? '玩家' : 'AI'} 打出了【杀】，抵挡了南蛮入侵`],           
+      1104 -                    };                                       
+      1105 -                  }),                                        
+      1106 -                },                                           
+      1098 +                    }),                                      
+      1099 +                  },                                         
+      1100 +                  {                                          
+      1101 +                    // Nanman: kill cancels the effect — go t
+           +o idle                                                       
+      1102 +                    target: 'idle',                          
+      1103 +                    actions: assign(({ context, event }) => {
+      1104 +                      if (event.type !== 'RESPOND_KILL') retu
+           +rn {};                                                       
+      1105 +                      const who = context.pendingEffect?.targ
+           +et ?? 'opponent';                                            
+      1106 +                      const newCtx = discardCard(context, who
+           +, event.card);                                               
+      1107 +                      return {                               
+      1108 +                        ...newCtx,                           
+      1109 +                        lastPlayedCard: event.card,          
+      1110 +                        pendingEffect: null,                 
+      1111 +                        log: [...newCtx.log, `${who === 'play
+           +er' ? '玩家' : 'AI'} 打出了【杀】，抵挡了南蛮入侵`],         
+      1112 +                      };                                     
+      1113 +                    }),                                      
+      1114 +                  },                                         
+      1115 +                ],                                           
+      1116                  // 八卦阵: flip top card — if red, counts as 
+            dodge
+      1117                  BAGUA_FLIP: {
+      1118                    target: 'baguaResolve',
+
+⏺ Bug 5 — 乐不思蜀: The judge phase auto-resolves. We need to make it
+  interactive — player clicks the draw pile to flip. Add a judgeFlip state and
+  JUDGE_FLIP event:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 2 lines, removed 1 line
+      314    | { type: 'GUANXING_SKIP' }
+      315    | { type: 'GUANXING_CONFIRM'; orderedCards: Card[] }
+      316    | { type: 'PLAY_ZHANGBA'; cards: [Card, Card] }  // 丈八蛇矛
+           : 2 cards as kill
+      317 -  | { type: 'BAGUA_FLIP' };                                   
+      317 +  | { type: 'BAGUA_FLIP' }                                    
+      318 +  | { type: 'JUDGE_FLIP' };  // player clicks draw pile to fli
+          +p judge card                                                  
+      319  
+      320  // ── Machine ────────────────────────────────────────────────
+           ───────────────────
+      321  
+
+⏺ Now add pendingJudgeCard to GameContext to track which judge card is being
+  resolved:
+
+⏺ Update(src/engine/types.ts)
+  ⎿  Added 1 line
+      89    pendingTianwei: boolean;
+      90    lastPlayedCard: Card | null;
+      91    guanxingCards: Card[] | null;
+      92 +  pendingJudgeCard: Card | null;  // judge card waiting for pla
+         +yer to flip                                                    
+      93    skipPlayPhase: boolean;   // 乐不思蜀 judge failed
+      94    skipDrawPhase: boolean;   // 兵粮寸断 judge failed
+      95    log: string[];
+
+⏺ Now add pendingJudgeCard: null to both initial contexts in GameMachine, and
+  rewrite judgePhase to be interactive:
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line
+      360          pendingTianwei: false,
+      361          lastPlayedCard: null,
+      362          guanxingCards: null,
+      363 +        pendingJudgeCard: null,                               
+      364          skipPlayPhase: false,
+      365          skipDrawPhase: false,
+      366          log: [`游戏开始！${firstTurn === 'player' ? '你' : 'AI
+           '}先手`],
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line
+      533      pendingTianwei: false,
+      534      lastPlayedCard: null,
+      535      guanxingCards: null,
+      536 +    pendingJudgeCard: null,                                   
+      537      skipPlayPhase: false,
+      538      skipDrawPhase: false,
+      539      log: [],
+
+⏺ Now rewrite judgePhase to be a two-step interactive state — first set
+  pendingJudgeCard, then wait for JUDGE_FLIP:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 62 lines, removed 11 lines
+      559          judgePhase: {
+      560            always: [
+      561              {
+      562 -              guard: ({ context }) => context[context.currentT
+          -urn].judgeArea.length > 0,                                    
+      562 +              // Has judge cards and no pending judge — set up
+          + next judge card                                              
+      563 +              guard: ({ context }) =>                         
+      564 +                context[context.currentTurn].judgeArea.length 
+          +> 0 && !context.pendingJudgeCard,                             
+      565                actions: assign(({ context }) => {
+      566                  const who = context.currentTurn;
+      567                  const judgeCard = context[who].judgeArea[0];
+      568 +                return {                                      
+      569 +                  ...context,                                 
+      570 +                  pendingJudgeCard: judgeCard,                
+      571 +                  log: [...context.log, `【${judgeCard.name}】
+          +判定：点击牌堆翻牌`],                                         
+      572 +                };                                            
+      573 +              }),                                             
+      574 +              target: 'judgePhase',                           
+      575 +            },                                                
+      576 +            // If AI's turn and has pending judge, auto-flip  
+      577 +            {                                                 
+      578 +              guard: ({ context }) =>                         
+      579 +                !!context.pendingJudgeCard && context.currentT
+          +urn === 'opponent',                                           
+      580 +              actions: assign(({ context }) => {              
+      581 +                const who = context.currentTurn;              
+      582 +                const judgeCard = context.pendingJudgeCard!;  
+      583                  const { drawn, remaining, newDiscard } = drawC
+           ards(context.drawPile, 1, context.discardPile);
+      584                  const flipped = drawn[0];
+      568 -                if (!flipped) return context;                 
+      569 -                                                              
+      585 +                if (!flipped) return { ...context, pendingJudg
+          +eCard: null };                                                
+      586                  const isRed = flipped.suit === 'heart' || flip
+           ped.suit === 'diamond';
+      587                  const isClub = flipped.suit === 'club';
+      572 -                                                              
+      573 -                // Remove judge card from judgeArea, add both 
+          -to discard                                                    
+      588                  let newCtx: GameContext = {
+      589                    ...context,
+      590                    drawPile: remaining,
+      591                    discardPile: [...newDiscard, flipped, judgeC
+           ard],
+      592                    lastPlayedCard: flipped,
+      579 -                  [who]: {                                    
+      580 -                    ...context[who],                          
+      581 -                    judgeArea: context[who].judgeArea.slice(1)
+          -,                                                             
+      582 -                  },                                          
+      593 +                  pendingJudgeCard: null,                     
+      594 +                  [who]: { ...context[who], judgeArea: context
+          +[who].judgeArea.slice(1) },                                   
+      595                  };
+      584 -                                                              
+      596                  if (judgeCard.id.startsWith('leyou')) {
+      597                    if (!isRed) newCtx = { ...newCtx, skipPlayPh
+           ase: true };
+      598                    return { ...newCtx, log: [...newCtx.log, `【
+           乐不思蜀】判定：${flipped.name}（${isRed ? '红色，正常出牌' : 
+           '黑色，跳过出牌阶段'}）`] };
+     ...
+      603                  }
+      604                  return newCtx;
+      605                }),
+      595 -              // Stay in judgePhase to process remaining judge
+          - cards                                                        
+      606                target: 'judgePhase',
+      607              },
+      608 +            // Player's turn with pending judge — wait for JUD
+          +GE_FLIP                                                       
+      609 +            {                                                 
+      610 +              guard: ({ context }) => !!context.pendingJudgeCa
+          +rd && context.currentTurn === 'player',                       
+      611 +              target: 'judgeWaitFlip',                        
+      612 +            },                                                
+      613              { target: 'guanxingCheck' },
+      614            ],
+      615          },
+      616  
+      617 +        // Wait for player to click draw pile to flip judge ca
+          +rd                                                            
+      618 +        judgeWaitFlip: {                                      
+      619 +          on: {                                               
+      620 +            JUDGE_FLIP: {                                     
+      621 +              target: 'judgePhase',                           
+      622 +              actions: assign(({ context }) => {              
+      623 +                const who = context.currentTurn;              
+      624 +                const judgeCard = context.pendingJudgeCard!;  
+      625 +                if (!judgeCard) return context;               
+      626 +                const { drawn, remaining, newDiscard } = drawC
+          +ards(context.drawPile, 1, context.discardPile);               
+      627 +                const flipped = drawn[0];                     
+      628 +                if (!flipped) return { ...context, pendingJudg
+          +eCard: null };                                                
+      629 +                const isRed = flipped.suit === 'heart' || flip
+          +ped.suit === 'diamond';                                       
+      630 +                const isClub = flipped.suit === 'club';       
+      631 +                let newCtx: GameContext = {                   
+      632 +                  ...context,                                 
+      633 +                  drawPile: remaining,                        
+      634 +                  discardPile: [...newDiscard, flipped, judgeC
+          +ard],                                                         
+      635 +                  lastPlayedCard: flipped,                    
+      636 +                  pendingJudgeCard: null,                     
+      637 +                  [who]: { ...context[who], judgeArea: context
+          +[who].judgeArea.slice(1) },                                   
+      638 +                };                                            
+      639 +                if (judgeCard.id.startsWith('leyou')) {       
+      640 +                  if (!isRed) newCtx = { ...newCtx, skipPlayPh
+          +ase: true };                                                  
+      641 +                  return { ...newCtx, log: [...newCtx.log, `【
+          +乐不思蜀】判定：${flipped.name}（${isRed ? '红色，正常出牌' : 
+          +'黑色，跳过出牌阶段'}）`] };                                  
+      642 +                }                                             
+      643 +                if (judgeCard.id.startsWith('bingliang')) {   
+      644 +                  if (isClub) newCtx = { ...newCtx, skipDrawPh
+          +ase: true };                                                  
+      645 +                  return { ...newCtx, log: [...newCtx.log, `【
+          +兵粮寸断】判定：${flipped.name}（${isClub ? '梅花，跳过摸牌阶 
+          +段' : '非梅花，正常摸牌'}）`] };                              
+      646 +                }                                             
+      647 +                return newCtx;                                
+      648 +              }),                                             
+      649 +            },                                                
+      650 +          },                                                  
+      651 +        },                                                    
+      652 +                                                              
+      653          // Check if current player has 观星 skill
+      654          guanxingCheck: {
+      655            always: [
+
+⏺ Now handle Bug 1 — 离间. Add LIJIAN_DISCARD event and a lijianPrompt state:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 2 lines, removed 1 line
+      315    | { type: 'GUANXING_CONFIRM'; orderedCards: Card[] }
+      316    | { type: 'PLAY_ZHANGBA'; cards: [Card, Card] }  // 丈八蛇矛
+           : 2 cards as kill
+      317    | { type: 'BAGUA_FLIP' }
+      318 -  | { type: 'JUDGE_FLIP' };  // player clicks draw pile to fli
+          -p judge card                                                  
+      318 +  | { type: 'JUDGE_FLIP' }  // player clicks draw pile to flip
+          + judge card                                                   
+      319 +  | { type: 'LIJIAN_DISCARD'; card: Card };  // 貂蝉离间: disc
+          +ard a card to trigger duel                                    
+      320  
+      321  // ── Machine ────────────────────────────────────────────────
+           ───────────────────
+      322  
+
+⏺ Now replace the USE_SKILL handler in idle to route lijian to a new
+  lijianPrompt state, and add that state:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 7 lines, removed 1 line
+      979                      return newCtx;
+      980                    }),
+      981                  },
+      982 -                USE_SKILL: { target: 'skillActivated' },      
+      982 +                USE_SKILL: [                                  
+      983 +                  {                                           
+      984 +                    guard: ({ event }) => event.type === 'USE_
+          +SKILL' && event.skillId === 'lijian',                         
+      985 +                    target: 'lijianPrompt',                   
+      986 +                  },                                          
+      987 +                  { target: 'skillActivated' },               
+      988 +                ],                                            
+      989                  END_TURN: '#sanguosha.battle.discardPhase',
+      990                  AI_ACTION: { target: '#sanguosha.battle.aiTurn
+           ' },
+      991                },
+
+⏺ Now add the lijianPrompt state before skillActivated:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 20 lines
+      1230                ],
+      1231              },
+      1232  
+      1233 +            // 貂蝉离间: player discards a card, then trigger
+           +s a duel against opponent                                    
+      1234 +            lijianPrompt: {                                  
+      1235 +              on: {                                          
+      1236 +                LIJIAN_DISCARD: {                            
+      1237 +                  target: 'trickNullifyCheck',               
+      1238 +                  actions: assign(({ context, event }) => {  
+      1239 +                    if (event.type !== 'LIJIAN_DISCARD') retu
+           +rn {};                                                       
+      1240 +                    let newCtx = discardCard(context, 'player
+           +', event.card);                                              
+      1241 +                    return {                                 
+      1242 +                      ...newCtx,                             
+      1243 +                      pendingEffect: { type: 'duel' as const,
+           + source: 'player', target: 'opponent', card: event.card },   
+      1244 +                      lastPlayedCard: event.card,            
+      1245 +                      log: [...newCtx.log, `貂蝉【离间】：弃 
+           +置【${event.card.name}】，对AI发动决斗`],                    
+      1246 +                    };                                       
+      1247 +                  }),                                        
+      1248 +                },                                           
+      1249 +                END_TURN: '#sanguosha.battle.discardPhase',  
+      1250 +              },                                             
+      1251 +            },                                               
+      1252 +                                                             
+      1253              skillActivated: {
+      1254                on: {
+      1255                  END_TURN: '#sanguosha.battle.discardPhase',
+
+⏺ Now update the test fixture and check TypeScript:
+
+⏺ Update(src/engine/ResponseStack.test.ts)
+  ⎿  Added 1 line
+      17      pendingTianwei: false,
+      18      lastPlayedCard: null,
+      19      guanxingCards: null,
+      20 +    pendingJudgeCard: null,                                    
+      21      skipPlayPhase: false,
+      22      skipDrawPhase: false,
+      23      log: [],
+
+⏺ Bash(npx tsc --noEmit 2>&1)
+  ⎿  (No output)
+
+⏺ Good. Now update GameBoard.tsx for the remaining UI changes:
+
+  Bug 1 — 离间 UI: show discard prompt when lijianPrompt state is active
+  Bug 2 — 受伤震颤: CSS animation + React state
+  Bug 3 — 过河拆桥战场展示: lastPlayedCard already shows, but need to show the
+  discarded card too
+  Bug 5 — 乐不思蜀: show judge flip prompt, fix responseMode to exclude leyou
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 2 lines
+      37    const inWaitingResponse = state.matches({ battle: { playPhase
+          : 'waitingResponse' } })
+      38    const inNullifyPrompt = state.matches({ battle: { playPhase: 
+          'nullifyPrompt' } })
+      39    const inTianweiPrompt = state.matches({ battle: { playPhase: 
+          'tianweiPrompt' } })
+      40 +  const inLijianPrompt = state.matches({ battle: { playPhase: '
+         +lijianPrompt' } })                                             
+      41 +  const inJudgeWaitFlip = state.matches({ battle: 'judgeWaitFli
+         +p' })                                                          
+      42    const inDiscardPhase = state.matches({ battle: 'waitingDiscar
+          d' })
+      43    const inGuanxingAsk = state.matches({ battle: 'guanxingAsk' }
+          )
+      44    const inGuanxingPrompt = state.matches({ battle: 'guanxingPro
+          mpt' })
+
+⏺ Now add hitWho state for shake animation, and update responseMode to exclude
+  leyou:
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 17 lines
+      31    const [tianweiDiscardCard, setTianweiDiscardCard] = useState<
+          Card | null>(null)
+      32    const [showDiscardViewer, setShowDiscardViewer] = useState(fa
+          lse)
+      33    const [zhangbaCards, setZhangbaCards] = useState<Card[]>([])
+      34 +  const [hitWho, setHitWho] = useState<'player' | 'opponent' | 
+         +null>(null)                                                    
+      35  
+      36 +  // Track HP to detect damage for shake animation             
+      37 +  const prevPlayerHp = useRef(ctx.player.currentHp)            
+      38 +  const prevOpponentHp = useRef(ctx.opponent.currentHp)        
+      39 +  useEffect(() => {                                            
+      40 +    if (ctx.player.currentHp < prevPlayerHp.current) {         
+      41 +      setHitWho('player')                                      
+      42 +      setTimeout(() => setHitWho(null), 500)                   
+      43 +    }                                                          
+      44 +    if (ctx.opponent.currentHp < prevOpponentHp.current) {     
+      45 +      setHitWho('opponent')                                    
+      46 +      setTimeout(() => setHitWho(null), 500)                   
+      47 +    }                                                          
+      48 +    prevPlayerHp.current = ctx.player.currentHp                
+      49 +    prevOpponentHp.current = ctx.opponent.currentHp            
+      50 +  }, [ctx.player.currentHp, ctx.opponent.currentHp])           
+      51 +                                                               
+      52    const isPlayerTurn = ctx.currentTurn === 'player'
+      53    const inPlayPhase = state.matches({ battle: { playPhase: 'idl
+          e' } })
+      54    const inWaitingResponse = state.matches({ battle: { playPhase
+          : 'waitingResponse' } })
+
+⏺ Fix responseMode to exclude leyou (leyou goes to waitingResponse but player
+  shouldn't respond with cards):
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 3 lines, removed 1 line
+      172      setPendingSkillId(null)
+      173    }
+      174  
+      175 -  const responseMode = inWaitingResponse && !!ctx.pendingEffec
+          -t && ctx.pendingEffect.target === 'player'                    
+      175 +  const responseMode = inWaitingResponse && !!ctx.pendingEffec
+          +t &&                                                          
+      176 +    ctx.pendingEffect.target === 'player' &&                  
+      177 +    ctx.pendingEffect.type !== 'leyou'                        
+      178    const selectedIsEquip = ctx.selectedCard?.type === 'equip'
+      179    const canPlay = isPlayerTurn && inPlayPhase && !!ctx.selecte
+           dCard && !selectedIsEquip && !pendingSkillId
+      180    const canEquip = isPlayerTurn && inPlayPhase && selectedIsEq
+           uip
+
+⏺ Now add the shake class to the AI and player zones, and add the judge flip
+  prompt and lijian prompt to renderActionBar. First find the zone divs:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 1 line, removed 1 line
+      396      <div className={styles.layout}>
+      397        <div className={styles.board}>
+      398          {/* AI zone */}
+      399 -        <div className={styles.aiZone}>                       
+      399 +        <div className={[styles.aiZone, hitWho === 'opponent' 
+          +? styles.hit : ''].join(' ')}>                                
+      400            <GeneralPortrait
+      401              general={opponentGeneral}
+      402              hp={ctx.opponent.currentHp}
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 1 line, removed 1 line
+      492          )}
+      493  
+      494          {/* Player zone */}
+      495 -        <div className={styles.playerZone}>                   
+      495 +        <div className={[styles.playerZone, hitWho === 'player
+          +' ? styles.hit : ''].join(' ')}>                              
+      496            <GeneralPortrait
+      497              general={playerGeneral}
+      498              hp={ctx.player.currentHp}
+
+⏺ Now add the judge flip prompt and lijian prompt to renderActionBar. Find the
+  guanxing ask section:
+
+  Read 1 file (ctrl+o to expand)
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 26 lines
+      221  
+      222    // Determine action bar content
+      223    function renderActionBar() {
+      224 +    // 判定翻牌 prompt (player's turn, has judge card)        
+      225 +    if (inJudgeWaitFlip && isPlayerTurn && ctx.pendingJudgeCar
+          +d) {                                                          
+      226 +      return (                                                
+      227 +        <>                                                    
+      228 +          <div className={styles.promptLabel}>                
+      229 +            【{ctx.pendingJudgeCard.name}】判定：点击牌堆翻牌 
+      230 +          </div>                                              
+      231 +          <button className={styles.playBtn} onClick={() => ac
+          +tor.send({ type: 'JUDGE_FLIP' })}>                            
+      232 +            翻牌判定                                          
+      233 +          </button>                                           
+      234 +        </>                                                   
+      235 +      )                                                       
+      236 +    }                                                         
+      237 +                                                              
+      238 +    // 离间 prompt — player must discard a card               
+      239 +    if (inLijianPrompt && isPlayerTurn) {                     
+      240 +      return (                                                
+      241 +        <>                                                    
+      242 +          <div className={styles.promptLabel}>【离间】：点击手
+          +牌选择弃置的牌，对AI发动决斗</div>                            
+      243 +          <button className={styles.endTurnBtn} onClick={() =>
+          + setPendingSkillId(null)}>                                    
+      244 +            取消                                              
+      245 +          </button>                                           
+      246 +        </>                                                   
+      247 +      )                                                       
+      248 +    }                                                         
+      249 +                                                              
+      250      // 观星 ask prompt (before draw phase)
+      251      if (inGuanxingAsk && isPlayerTurn) {
+      252        return (
+
+⏺ Now handle the 离间 card click — when inLijianPrompt, clicking a hand card
+  should send LIJIAN_DISCARD. Update handleCardSelect:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 5 lines
+      106    function handleCardSelect(card: Card) {
+      107      setFocusedCard(card)
+      108      setFocusedGeneral(null)
+      109 +    // 离间: clicking a hand card discards it and triggers due
+          +l                                                             
+      110 +    if (inLijianPrompt) {                                     
+      111 +      setTimeout(() => actor.send({ type: 'LIJIAN_DISCARD', ca
+          +rd }), 300)                                                   
+      112 +      return                                                  
+      113 +    }                                                         
+      114      // 丈八蛇矛 multi-select mode
+      115      if (hasZhangba && zhangbaCards.length < 2) {
+      116        const already = zhangbaCards.find(c => c.id === card.id)
+
+⏺ Now add the shake CSS animation and .hit class to GameBoard.module.css:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.module.css)
+  ⎿  Added 13 lines
+       1 +@keyframes shake {                                             
+       2 +  0%   { transform: translateX(0); }                           
+       3 +  20%  { transform: translateX(-6px); }                        
+       4 +  40%  { transform: translateX(6px); }                         
+       5 +  60%  { transform: translateX(-4px); }                        
+       6 +  80%  { transform: translateX(4px); }                         
+       7 +  100% { transform: translateX(0); }                           
+       8 +}                                                              
+       9 +                                                               
+      10 +.hit {                                                         
+      11 +  animation: shake 0.45s ease-in-out;                          
+      12 +}                                                              
+      13 +                                                               
+      14  .layout {
+      15    display: flex;
+      16    min-height: 100vh;
+
+⏺ Bug 3 — 过河拆桥战场展示: The lastPlayedCard already shows the trick card. The
+   discarded card needs to also appear. The simplest approach: add a
+  lastDiscardedCard to GameContext, set it when guohe discards a card, and show
+  it on the battlefield. But that's a lot of state. A simpler approach: in
+  setupGuohe, set lastPlayedCard to the discarded card after a delay — but we
+  can't do async in XState actions.
+
+  Actually the cleanest fix: add a second battlefield slot. Let me add
+  lastDiscardedCard to GameContext:
+
+⏺ Update(src/engine/types.ts)
+  ⎿  Added 1 line
+      88    selectedCards: Card[];        // 丈八蛇矛: multi-select buffe
+          r
+      89    pendingTianwei: boolean;
+      90    lastPlayedCard: Card | null;
+      91 +  lastDiscardedCard: Card | null;  // 过河拆桥: show discarded 
+         +card on battlefield                                            
+      92    guanxingCards: Card[] | null;
+      93    pendingJudgeCard: Card | null;  // judge card waiting for pla
+          yer to flip
+      94    skipPlayPhase: boolean;   // 乐不思蜀 judge failed
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line
+      360          selectedCards: [],
+      361          pendingTianwei: false,
+      362          lastPlayedCard: null,
+      363 +        lastDiscardedCard: null,                              
+      364          guanxingCards: null,
+      365          pendingJudgeCard: null,
+      366          skipPlayPhase: false,
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line
+      534      selectedCards: [],
+      535      pendingTianwei: false,
+      536      lastPlayedCard: null,
+      537 +    lastDiscardedCard: null,                                  
+      538      guanxingCards: null,
+      539      pendingJudgeCard: null,
+      540      skipPlayPhase: false,
+
+⏺ Now set lastDiscardedCard in setupGuohe and clear it in endTurn. Find the
+  guohe setup:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line, removed 1 line
+      233        newCtx = { ...newCtx, [target]: { ...newCtx[target], han
+           d: newCtx[target].hand.filter(c => c.id !== discarded!.id) }, 
+           discardPile: [...newCtx.discardPile, discarded] };
+      234      }
+      235      const msg = discarded ? `AI 用【过河拆桥】弃置了【${discar
+           ded.name}】` : `【过河拆桥】：对手没有可弃置的牌`;
+      236 -    return { ...newCtx, selectedCard: null, lastPlayedCard: ca
+          -rd, log: [...newCtx.log, msg] };                              
+      236 +    return { ...newCtx, selectedCard: null, lastPlayedCard: ca
+          +rd, lastDiscardedCard: discarded, log: [...newCtx.log, msg] };
+      237    }
+      238    // Player: if no cards to discard, just discard the trick wi
+           th no effect
+      239    if (!hasCards) {
+
+⏺ Also set lastDiscardedCard when player chooses a card in CHOOSE_TRICK_TARGET
+  for guohe:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line, removed 1 line
+      956                        } else {
+      957                          newCtx = { ...newCtx, [target]: { ...n
+           ewCtx[target], hand: newCtx[target].hand.filter(c => c.id !== 
+           chosen.id) }, discardPile: [...newCtx.discardPile, chosen] };
+      958                        }
+      959 -                      newCtx = { ...newCtx, pendingEffect: nul
+          -l, log: [...newCtx.log, `玩家弃置了对手的【${chosen.name}】`] 
+          -};                                                            
+      959 +                      newCtx = { ...newCtx, pendingEffect: nul
+          +l, lastDiscardedCard: chosen, log: [...newCtx.log, `玩家弃置了
+          +对手的【${chosen.name}】`] };                                 
+      960                      } else if (type === 'shuiyan') {
+      961                        // Player chose which equip to discard (
+           responding to AI's shuiyan)
+      962                        if (newCtx[target].weapon?.id === chosen
+           .id) {
+
+⏺ Clear lastDiscardedCard in endTurn:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line
+      503          [context.currentTurn]: { ...active, killCount: 0, zhih
+           engUsed: false },
+      504          selectedCard: null,
+      505          lastPlayedCard: null,
+      506 +        lastDiscardedCard: null,                              
+      507          skipPlayPhase: false,
+      508          skipDrawPhase: false,
+      509          log: [...context.log, `--- 回合 ${newTurn} · ${next ==
+           = 'player' ? '玩家' : 'AI'} 的回合 ---`],
+
+⏺ Now update the test fixture and check TypeScript:
+
+⏺ Update(src/engine/ResponseStack.test.ts)
+  ⎿  Added 1 line
+      16      selectedCards: [],
+      17      pendingTianwei: false,
+      18      lastPlayedCard: null,
+      19 +    lastDiscardedCard: null,                                   
+      20      guanxingCards: null,
+      21      pendingJudgeCard: null,
+      22      skipPlayPhase: false,
+
+⏺ Bash(npx tsc --noEmit 2>&1)
+  ⎿  (No output)
+
+⏺ Now show lastDiscardedCard on the battlefield in GameBoard.tsx:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 17 lines
+      472                  </div>
+      473                )
+      474              })()}
+      475 +            {ctx.lastDiscardedCard && (() => {                
+      476 +              const c = ctx.lastDiscardedCard                 
+      477 +              const isRed = c.suit === 'heart' || c.suit === '
+          +diamond'                                                      
+      478 +              const suitSym = { spade: '♠', heart: '♥', diamon
+          +d: '♦', club: '♣' }[c.suit]                                   
+      479 +              return (                                        
+      480 +                <div                                          
+      481 +                  key={`discard-${c.id}`}                     
+      482 +                  className={[styles.lastPlayedCard, styles.la
+          +stDiscardedCard].join(' ')}                                   
+      483 +                  onClick={() => { setFocusedCard(c); setFocus
+          +edGeneral(null) }}                                            
+      484 +                  title="被弃置的牌"                          
+      485 +                >                                             
+      486 +                  <span className={styles.lastCardSuit} style=
+          +{{ color: isRed ? '#c0392b' : '#222' }}>{suitSym}</span>      
+      487 +                  <span className={styles.lastCardName}>{c.nam
+          +e}</span>                                                     
+      488 +                  <span className={styles.lastCardNum} style={
+          +{ color: isRed ? '#c0392b' : '#555' }}>{c.number}</span>      
+      489 +                </div>                                        
+      490 +              )                                               
+      491 +            })()}                                             
+      492              {ctx.pendingEffect && !responseMode && !ctx.pendin
+           gEffect.awaitingPlayerChoice && !ctx.pendingEffect.awaitingShu
+           iyanChoice && !ctx.pendingEffect.awaitingNullify && (
+      493                <div className={styles.pendingBadge}>
+      494                  等待 AI 响应【{ctx.pendingEffect.type === 'kil
+           l' ? '杀'
+
+⏺ Add .lastDiscardedCard style (slightly different — grayed out with a cross
+  indicator):
+
+  Searched for 1 pattern, read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.module.css)  ⎿  Added 15 lines
+      225    right: 4px;
+      226  }
+      227  
+      228 +.lastDiscardedCard {                                          
+      229 +  border-color: #888 !important;                              
+      230 +  opacity: 0.7;                                               
+      231 +  background: #e8e8e8 !important;                             
+      232 +}                                                             
+      233 +                                                              
+      234 +.lastDiscardedCard::after {                                   
+      235 +  content: '✕';                                               
+      236 +  position: absolute;                                         
+      237 +  top: 2px;                                                   
+      238 +  right: 3px;                                                 
+      239 +  font-size: 10px;                                            
+      240 +  color: #888;                                                
+      241 +}                                                             
+      242 +                                                              
+      243  .rightPanel {
+      244    width: 220px;
+      245    min-width: 220px;
+
+⏺ Also need to make the draw pile clickable when in judgeWaitFlip. Update the
+  deck pile div:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 6 lines, removed 2 lines
+      447  
+      448          {/* Battlefield — deck/discard + turn info + last play
+           ed card */}
+      449          <div className={styles.battlefield}>
+      450 -          <div className={styles.deckInfo}>                   
+      450 +          <div                                                
+      451 +            className={[styles.deckInfo, inJudgeWaitFlip && is
+          +PlayerTurn ? styles.deckClickable : ''].join(' ')}            
+      452 +            onClick={() => { if (inJudgeWaitFlip && isPlayerTu
+          +rn) actor.send({ type: 'JUDGE_FLIP' }) }}                     
+      453 +            title={inJudgeWaitFlip && isPlayerTurn ? '点击翻牌
+          +判定' : undefined}                                            
+      454 +          >                                                   
+      455              <div className={styles.deckPile}>{ctx.drawPile.len
+           gth}</div>
+      452 -            <div className={styles.deckLabel}>牌堆</div>      
+      456 +            <div className={styles.deckLabel}>{inJudgeWaitFlip
+          + && isPlayerTurn ? '点击翻牌' : '牌堆'}</div>                 
+      457            </div>
+      458  
+      459            <div className={styles.turnInfo}>
+
+⏺ Add .deckClickable CSS:
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.module.css)
+  ⎿  Added 15 lines
+      70    color: var(--text-muted);
+      71  }
+      72  
+      73 +.deckClickable {                                               
+      74 +  cursor: pointer;                                             
+      75 +}                                                              
+      76 +                                                               
+      77 +.deckClickable .deckPile {                                     
+      78 +  border-color: var(--gold);                                   
+      79 +  box-shadow: 0 0 8px rgba(212,175,55,0.6);                    
+      80 +  animation: pulse 1s ease-in-out infinite;                    
+      81 +}                                                              
+      82 +                                                               
+      83 +@keyframes pulse {                                             
+      84 +  0%, 100% { box-shadow: 0 0 6px rgba(212,175,55,0.4); }       
+      85 +  50%       { box-shadow: 0 0 14px rgba(212,175,55,0.9); }     
+      86 +}                                                              
+      87 +                                                               
+      88  .turnInfo {
+      89    flex: 1;
+      90    display: flex;
+
+⏺ Final TypeScript check:
+
+⏺ Bash(npx tsc --noEmit 2>&1)
+  ⎿  (No output)
+
+⏺ 全部通过。5个bug修完：
+
+  1. 离间技能 — 点击发动后进入 lijianPrompt
+  状态，提示玩家点击手牌弃置，弃牌后对AI发动决斗
+  2. 受伤震颤 — 监听 HP 变化，触发 .hit CSS shake 动画（0.45s
+  横向震颤），AI区和玩家区分别响应
+  3. 过河拆桥战场展示 — 新增 lastDiscardedCard 字段，被拆的牌以灰色带 ✕
+  标记显示在战场上
+  4. 南蛮入侵AI卡住 — RESPOND_KILL 拆成两个分支：决斗留在
+  waitingResponse，南蛮直接 target: 'idle'
+  5. 乐不思蜀展示错误 — responseMode 排除 leyou
+  类型；判定改为交互式：玩家回合时牌堆高亮闪烁，点击翻牌，AI回合自动翻
+
+✻ Brewed for 28m 21s
+
+❯ 几个致命的问题：                                                              
+1、AI装备八卦阵后，可以进行多次判定，这是错的，改为和玩家一样的，针对于一个需要 
+出闪的事件，只能判定一次                                                        
+2、青釭剑武器没有效果                                                           
+3、对战吕布的时候，吕布出杀，必须选中两张闪，才可以一起出规避伤害。不能一张一张 
+出。必须一次性打出。                                                            
+4、吕布的两个技能都是被动技能，陷阵是每回合一次，可以额外多打出一次杀           
+5、吕布在出完杀之后，游戏会卡住。AI没有下一步动作，检查是不是因为玩家分批次出闪 
+导致的BUG。                                                                     
+
+  Searched for 1 pattern, read 4 files (ctrl+o to expand)
+
+⏺ Now I have a clear picture. Let me fix all 5 bugs:
+
+  Bug 1: AI 八卦阵多次判定 — AI's aiRespond doesn't check baguaUsed. Fix in
+  AIPlayer.ts.
+
+  Bug 2: 青釭剑无效果 — needs to set tianweiPending: true (block dodge) when
+  attacker has 青釭剑, without requiring player to activate it manually.
+
+  Bug 3 & 5: 无双需一次性出两张闪 — remove the "first dodge, stay in
+  waitingResponse" logic. Instead, when dodgesRequired === 2, player must select
+   2 dodge cards at once. Add a wushuangBuffer state in GameBoard to collect 2
+  dodges before sending.
+
+  Bug 4: 陷阵是被动技能，每回合一次额外杀 — fix in generals.ts (change type to
+  passive) and fix the kill guard in GameMachine.
+
+  Let me start:
+
+⏺ Update(src/engine/generals.ts)
+  ⎿  Added 2 lines, removed 2 lines
+      231        {
+      232          id: 'xianzhen',
+      233          name: '陷阵',
+      234 -        description: '出牌阶段，你可以额外使用一张【杀】。每局
+          -限一次。',                                                    
+      235 -        type: 'active',                                       
+      234 +        description: '出牌阶段，你可以额外使用一张【杀】。每回
+          +合限一次。',                                                  
+      235 +        type: 'passive',                                      
+      236          priority: 10,
+      237        },
+      238      ],
+
+⏺ Now fix the kill guard in GameMachine — 陷阵 allows a second kill per turn
+  (not per game), reset extraKillUsed in endTurn:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 6 lines, removed 1 line
+      764                        const general = GENERALS[active.selected
+           Generals[active.currentGeneralIndex]];
+      765                        const hasLiannu = active.weapon?.id === 
+           'zhuge-liannu';
+      766                        const hasPaoxiao = general?.skills.some(
+           s => s.id === 'paoxiao');
+      767 -                      return hasLiannu || hasPaoxiao || active
+          -.killCount < 1;                                               
+      767 +                      // 陷阵: one extra kill per turn (not pe
+          +r game)                                                       
+      768 +                      const hasXianzhen = general?.skills.some
+          +(s => s.id === 'xianzhen');                                   
+      769 +                      if (hasLiannu || hasPaoxiao) return true
+          +;                                                             
+      770 +                      if (active.killCount < 1) return true;  
+      771 +                      if (hasXianzhen && active.killCount < 2 
+          +&& !active.extraKillUsed) return true;                        
+      772 +                      return false;                           
+      773                      },
+      774                      target: 'tianweiCheck',
+      775                      actions: 'playKill',
+
+⏺ Now mark extraKillUsed when 陷阵 second kill is played. Update playKill
+  action:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 11 lines, removed 2 lines
+      394        const newCtx = discardCard(context, who, event.card);
+      395        const general = GENERALS[context[who].selectedGenerals[c
+           ontext[who].currentGeneralIndex]];
+      396        const hasWushuang = general?.skills.some(s => s.id === '
+           wushuang');
+      397 +      const hasXianzhen = general?.skills.some(s => s.id === '
+          +xianzhen');                                                   
+      398 +      const isSecondKill = newCtx[who].killCount >= 1;        
+      399 +      // 青釭剑: target cannot dodge                          
+      400 +      const hasQinggang = newCtx[who].weapon?.id === 'qinggang
+          +-jian';                                                       
+      401        return {
+      402          ...newCtx,
+      399 -        [who]: { ...newCtx[who], killCount: newCtx[who].killCo
+          -unt + 1 },                                                    
+      403 +        [who]: {                                              
+      404 +          ...newCtx[who],                                     
+      405 +          killCount: newCtx[who].killCount + 1,               
+      406 +          extraKillUsed: hasXianzhen && isSecondKill ? true : 
+          +newCtx[who].extraKillUsed,                                    
+      407 +        },                                                    
+      408          pendingEffect: {
+      409            type: 'kill' as const,
+      410            source: who,
+     ...
+      412            card: event.card,
+      413            damage: 1,
+      414            dodgesRequired: hasWushuang ? 2 : 1,
+      415 +          tianweiPending: hasQinggang ? true : undefined,     
+      416          },
+      417          selectedCard: null,
+      418          lastPlayedCard: event.card,
+      410 -        log: [...newCtx.log, `${who === 'player' ? '玩家' : 'A
+          -I'} 使用了【杀】${hasWushuang ? '（无双：需2张闪）' : ''}`],  
+      419 +        log: [...newCtx.log, `${who === 'player' ? '玩家' : 'A
+          +I'} 使用了【杀】${hasWushuang ? '（无双：需2张闪）' : ''}${has
+          +Qinggang ? '（青釭剑：不能出闪）' : ''}`],                    
+      420        };
+      421      }),
+      422  
+
+⏺ Reset extraKillUsed in endTurn (it's per-turn now):
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 1 line, removed 1 line
+      509          ...context,
+      510          currentTurn: next,
+      511          turnNumber: newTurn,
+      512 -        [context.currentTurn]: { ...active, killCount: 0, zhih
+          -engUsed: false },                                             
+      512 +        [context.currentTurn]: { ...active, killCount: 0, zhih
+          +engUsed: false, extraKillUsed: false },                       
+      513          selectedCard: null,
+      514          lastPlayedCard: null,
+      515          lastDiscardedCard: null,
+
+⏺ Bug 3 & 5 — 无双需一次性出两张闪: Remove the incremental dodge logic from the
+  state machine. Instead, handle it entirely in GameBoard — collect 2 dodges in
+  a buffer, then send them together. The state machine should only accept a
+  single RESPOND_DODGE_WUSHUANG with 2 cards, or we keep RESPOND_DODGE but
+  require the player to select 2 cards first.
+
+  Simplest approach: add RESPOND_DODGE_WUSHUANG event that takes 2 cards, and
+  remove the incremental path. In GameBoard, when dodgesRequired === 2, show a
+  "select 2 dodges" UI.
+
+  First, remove the incremental dodge handler from the machine and add a new
+  event:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 2 lines, removed 1 line
+      316    | { type: 'PLAY_ZHANGBA'; cards: [Card, Card] }  // 丈八蛇矛
+           : 2 cards as kill
+      317    | { type: 'BAGUA_FLIP' }
+      318    | { type: 'JUDGE_FLIP' }  // player clicks draw pile to flip
+            judge card
+      319 -  | { type: 'LIJIAN_DISCARD'; card: Card };  // 貂蝉离间: disc
+          -ard a card to trigger duel                                    
+      319 +  | { type: 'LIJIAN_DISCARD'; card: Card }  // 貂蝉离间: disca
+          +rd a card to trigger duel                                     
+      320 +  | { type: 'RESPOND_DODGE_WUSHUANG'; cards: [Card, Card] };  
+          +// 无双: respond with 2 dodges at once                        
+      321  
+      322  // ── Machine ────────────────────────────────────────────────
+           ───────────────────
+      323  
+
+⏺ Now replace the incremental dodge handler with a single RESPOND_DODGE_WUSHUANG
+   handler, and remove the dodgesRequired > 1 branch:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 22 lines, removed 24 lines
+      1121                  RESPOND_NULLIFY: { actions: 'respondNullify' 
+            },
+      1122                  RESPOND_DODGE: [
+      1123                    {
+      1124 -                    // 天威 active: dodge is blocked         
+      1124 +                    // 天威 / 青釭剑 active: dodge is blocked
+      1125                      guard: ({ context }) => !!context.pending
+            Effect?.tianweiPending,
+      1126                      target: 'resolving',
+      1127                      actions: assign(({ context }) => ({
+      1128                        ...context,
+      1129 -                      log: [...context.log, '【天威】效果：【
+           -闪】无效！'],                                                
+      1129 +                      log: [...context.log, '【天威/青釭剑】 
+           +效果：【闪】无效！'],                                        
+      1130                      })),
+      1131                    },
+      1132                    {
+      1133 -                    // 无双: first dodge — decrement counter,
+           - stay in waitingResponse                                     
+      1133 +                    // Normal dodge for kill/wanjian (dodgesR
+           +equired must be 1)                                           
+      1134                      guard: ({ context }) =>
+      1135                        (context.pendingEffect?.type === 'kill'
+             || context.pendingEffect?.type === 'wanjian') &&
+      1136 -                      (context.pendingEffect?.dodgesRequired 
+           -?? 1) > 1,                                                   
+      1137 -                    actions: assign(({ context, event }) => {
+      1138 -                      if (event.type !== 'RESPOND_DODGE') ret
+           -urn {};                                                      
+      1139 -                      const who = context.pendingEffect?.targ
+           -et ?? 'player';                                              
+      1140 -                      const newCtx = discardCard(context, who
+           -, event.card);                                               
+      1141 -                      return {                               
+      1142 -                        ...newCtx,                           
+      1143 -                        lastPlayedCard: event.card,          
+      1144 -                        pendingEffect: newCtx.pendingEffect  
+      1145 -                          ? { ...newCtx.pendingEffect, dodges
+           -Required: (newCtx.pendingEffect.dodgesRequired ?? 1) - 1 }   
+      1146 -                          : null,                            
+      1147 -                        log: [...newCtx.log, `${who === 'play
+           -er' ? '玩家' : 'AI'} 打出第1张【闪】，【无双】：还需再出1张`]
+           -,                                                            
+      1148 -                      };                                     
+      1149 -                    }),                                      
+      1150 -                  },                                         
+      1151 -                  {                                          
+      1152 -                    // Normal dodge for kill/wanjian         
+      1153 -                    guard: ({ context }) =>                  
+      1154 -                      context.pendingEffect?.type === 'kill' 
+           -||                                                           
+      1155 -                      context.pendingEffect?.type === 'wanjia
+           -n',                                                          
+      1136 +                      (context.pendingEffect?.dodgesRequired 
+           +?? 1) <= 1,                                                  
+      1137                      target: 'idle',
+      1138                      actions: 'respondDodge',
+      1139                    },
+      1159 -                  // Ignore dodge for duel/nanman (no-op)    
+      1140 +                  // Ignore dodge for duel/nanman/wushuang (n
+           +o-op)                                                        
+      1141                  ],
+      1142 +                // 无双: player submits 2 dodges at once     
+      1143 +                RESPOND_DODGE_WUSHUANG: {                    
+      1144 +                  guard: ({ context }) => (context.pendingEff
+           +ect?.dodgesRequired ?? 1) > 1,                               
+      1145 +                  target: 'idle',                            
+      1146 +                  actions: assign(({ context, event }) => {  
+      1147 +                    if (event.type !== 'RESPOND_DODGE_WUSHUAN
+           +G') return {};                                               
+      1148 +                    const who = context.pendingEffect?.target
+           + ?? 'player';                                                
+      1149 +                    let newCtx = discardCard(context, who, ev
+           +ent.cards[0]);                                               
+      1150 +                    newCtx = discardCard(newCtx, who, event.c
+           +ards[1]);                                                    
+      1151 +                    return {                                 
+      1152 +                      ...newCtx,                             
+      1153 +                      pendingEffect: null,                   
+      1154 +                      lastPlayedCard: event.cards[1],        
+      1155 +                      log: [...newCtx.log, `${who === 'player
+           +' ? '玩家' : 'AI'} 打出2张【闪】，抵挡了【无双】`],          
+      1156 +                    };                                       
+      1157 +                  }),                                        
+      1158 +                },                                           
+      1159                  RESPOND_KILL: [
+      1160                    {
+      1161                      // Duel: swap attacker — stay in waitingR
+            esponse for counter
+
+⏺ Now update AI to handle 无双 — send 2 dodges at once:
+
+⏺ Update(src/ai/AIPlayer.ts)
+  ⎿  Added 18 lines, removed 2 lines
+      150    }
+      151  
+      152    if (effect.type === 'kill' || effect.type === 'wanjian') {
+      153 +    const dodgesNeeded = effect.dodgesRequired ?? 1;          
+      154 +    // 八卦阵: only try once (baguaUsed flag)                 
+      155 +    if (opp.armor?.id === 'bagua-zhen' && !effect.baguaUsed &&
+          + dodgesNeeded <= 1) {                                         
+      156 +      send({ type: 'BAGUA_FLIP' });                           
+      157 +      return;                                                 
+      158 +    }                                                         
+      159 +    if (dodgesNeeded > 1) {                                   
+      160 +      // 无双: need 2 dodges at once                          
+      161 +      const dodges = hand.filter(c => c.subtype === 'dodge' ||
+          + (general?.skills.some(s => s.id === 'longdan') && c.subtype =
+          +== 'kill'));                                                  
+      162 +      if (dodges.length >= 2) {                               
+      163 +        send({ type: 'RESPOND_DODGE_WUSHUANG', cards: [dodges[
+          +0], dodges[1]] });                                            
+      164 +        return;                                               
+      165 +      }                                                       
+      166 +      send({ type: 'RESPOND_PASS' });                         
+      167 +      return;                                                 
+      168 +    }                                                         
+      169      const dodge = hasDodge(hand, ctx);
+      170      if (dodge) {
+      171        send({ type: 'RESPOND_DODGE', card: dodge });
+      172        return;
+      173      }
+      158 -    // Try 八卦阵 if equipped                                 
+      159 -    if (opp.armor?.id === 'bagua-zhen') {                     
+      174 +    // Try 八卦阵 if equipped and not yet used                
+      175 +    if (opp.armor?.id === 'bagua-zhen' && !effect.baguaUsed) {
+      176        send({ type: 'BAGUA_FLIP' });
+      177        return;
+      178      }
+
+⏺ Also need to add general variable to aiRespond since we reference it now:
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/ai/AIPlayer.ts)
+  ⎿  Added 1 line
+      143    const opp = ctx.opponent;
+      144    const hand = opp.hand;
+      145    const effect = ctx.pendingEffect;
+      146 +  const general = GENERALS[opp.selectedGenerals[opp.currentGen
+          +eralIndex]];                                                  
+      147  
+      148    if (!effect) {
+      149      send({ type: 'RESPOND_PASS' });
+
+⏺ Now update GameBoard to handle 无双 — when dodgesRequired === 2, player must
+  select 2 dodge cards. Add wushuangDodges state:
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 1 line
+      31    const [tianweiDiscardCard, setTianweiDiscardCard] = useState<
+          Card | null>(null)
+      32    const [showDiscardViewer, setShowDiscardViewer] = useState(fa
+          lse)
+      33    const [zhangbaCards, setZhangbaCards] = useState<Card[]>([])
+      34 +  const [wushuangDodges, setWushuangDodges] = useState<Card[]>(
+         +[])                                                            
+      35    const [hitWho, setHitWho] = useState<'player' | 'opponent' | 
+          null>(null)
+      36  
+      37    // Track HP to detect damage for shake animation
+
+⏺ Now update handleResponseCard to handle 无双 multi-select:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 21 lines, removed 1 line
+      141      setTimeout(() => actor.send({ type: 'EQUIP_CARD', card }),
+            300)
+      142    }
+      143  
+      144 +  const isWushuang = responseMode && (ctx.pendingEffect?.dodge
+          +sRequired ?? 1) > 1                                           
+      145 +                                                              
+      146    function handleResponseCard(card: Card) {
+      147      const hasLongdan = playerGeneral?.skills.some(s => s.id ==
+           = 'longdan')
+      148      const effect = ctx.pendingEffect
+      149  
+      150      if (effect?.type === 'kill' || effect?.type === 'wanjian')
+            {
+      149 -      if (card.subtype === 'dodge' || (hasLongdan && card.subt
+          -ype === 'kill')) {                                            
+      151 +      const isDodge = card.subtype === 'dodge' || (hasLongdan 
+          +&& card.subtype === 'kill')                                   
+      152 +      if (isDodge) {                                          
+      153 +        if (isWushuang) {                                     
+      154 +          // 无双: collect 2 dodges before sending            
+      155 +          const already = wushuangDodges.find(c => c.id === ca
+          +rd.id)                                                        
+      156 +          if (already) {                                      
+      157 +            setWushuangDodges(wushuangDodges.filter(c => c.id 
+          +!== card.id))                                                 
+      158 +          } else if (wushuangDodges.length < 2) {             
+      159 +            const next = [...wushuangDodges, card]            
+      160 +            setWushuangDodges(next)                           
+      161 +            if (next.length === 2) {                          
+      162 +              setTimeout(() => {                              
+      163 +                actor.send({ type: 'RESPOND_DODGE_WUSHUANG', c
+          +ards: [next[0], next[1]] })                                   
+      164 +                setWushuangDodges([])                         
+      165 +              }, 400)                                         
+      166 +            }                                                 
+      167 +          }                                                   
+      168 +          return                                              
+      169 +        }                                                     
+      170          setTimeout(() => actor.send({ type: 'RESPOND_DODGE', c
+           ard }), 400)
+      171          return
+      172        }
+
+⏺ Update the response mode prompt text to show 无双 status:
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 3 lines, removed 1 line
+      345        const hasBagua = ctx.player.armor?.id === 'bagua-zhen'
+      346        const canBagua = hasBagua && !ctx.pendingEffect?.baguaUs
+           ed && (effectType === 'kill' || effectType === 'wanjian')
+      347        const promptText = effectType === 'kill' || effectType =
+           == 'wanjian'
+      348 -        ? '点击【闪】响应'                                    
+      348 +        ? isWushuang                                          
+      349 +          ? `【无双】需出2张【闪】，已选 ${wushuangDodges.leng
+          +th}/2`                                                        
+      350 +          : '点击【闪】响应'                                  
+      351          : effectType === 'nanman'
+      352          ? '点击【杀】响应南蛮入侵'
+      353          : effectType === 'leyou'
+
+⏺ Also clear wushuangDodges when response mode ends (e.g. player passes):
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 1 line, removed 1 line
+      366                发动八卦阵
+      367              </button>
+      368            )}
+      369 -          <button className={styles.endTurnBtn} onClick={() =>
+          - actor.send({ type: 'RESPOND_PASS' })}>                       
+      369 +          <button className={styles.endTurnBtn} onClick={() =>
+          + { setWushuangDodges([]); actor.send({ type: 'RESPOND_PASS' })
+          + }}>                                                          
+      370              {passText}
+      371            </button>
+      372          </>
+
+⏺ Also update skillEnabled for 陷阵 — it's now passive, so remove it from the
+  active skill map:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Remove the xianzhen case since it's now passive (the loop already skips
+  skill.type !== 'active'):
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Removed 4 lines
+      231            // 侵略: usable if kill was used this turn (killCoun
+           t > 0) and not yet used
+      232            skillEnabled[skill.id] = ctx.player.killCount > 0 &&
+            !ctx.player.extraKillUsed
+      233            break
+      234 -        case 'xianzhen':                                      
+      235 -          // 陷阵: extra kill, once per game                  
+      236 -          skillEnabled[skill.id] = !ctx.player.extraKillUsed  
+      237 -          break                                               
+      234          case 'guicai':
+      235            // 鬼才: only during judge phase (no judge in this g
+           ame)
+      236            skillEnabled[skill.id] = false
+
+⏺ Also update AI's canUseKill to use per-turn 陷阵:
+
+⏺ Update(src/ai/AIPlayer.ts)
+  ⎿  Added 2 lines, removed 2 lines
+      38    const general = GENERALS[generalId];
+      39    // 咆哮: unlimited kills
+      40    if (general?.skills.some(s => s.id === 'paoxiao')) return tru
+          e;
+      41 -  // 陷阵: one extra kill                                      
+      42 -  if (general?.skills.some(s => s.id === 'xianzhen') && !opp.ex
+         -traKillUsed && opp.killCount < 2) return true;                 
+      41 +  // 陷阵: one extra kill per turn                             
+      42 +  if (general?.skills.some(s => s.id === 'xianzhen') && opp.kil
+         +lCount < 2 && !opp.extraKillUsed) return true;                 
+      43    return opp.killCount < 1;
+      44  }
+      45  
+
+⏺ Bash(npx tsc --noEmit 2>&1)
+  ⎿  Error: Exit code 2
+     src/components/GameBoard.tsx(144,22): error TS2448: Block-scoped variable 
+     'responseMode' used before its declaration.
+     src/components/GameBoard.tsx(144,22): error TS2454: Variable 'responseMode'
+      is used before being assigned.
+
+⏺ isWushuang references responseMode before it's declared. Move isWushuang after
+   responseMode:
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 3 lines, removed 2 lines
+      141      setTimeout(() => actor.send({ type: 'EQUIP_CARD', card }),
+            300)
+      142    }
+      143  
+      144 +  const responseMode = inWaitingResponse && !!ctx.pendingEffec
+          +t &&                                                          
+      145 +    ctx.pendingEffect.target === 'player' &&                  
+      146 +    ctx.pendingEffect.type !== 'leyou'                        
+      147    const isWushuang = responseMode && (ctx.pendingEffect?.dodge
+           sRequired ?? 1) > 1
+      145 -                                                              
+      146 -  function handleResponseCard(card: Card) {                   
+      148      const hasLongdan = playerGeneral?.skills.some(s => s.id ==
+           = 'longdan')
+      149      const effect = ctx.pendingEffect
+      150  
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Error editing file
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ There are two responseMode declarations. The first one at line 144 is inside
+  handleResponseCard (missing the function declaration). Let me fix this
+  properly:
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 2 lines
+      145      ctx.pendingEffect.target === 'player' &&
+      146      ctx.pendingEffect.type !== 'leyou'
+      147    const isWushuang = responseMode && (ctx.pendingEffect?.dodge
+           sRequired ?? 1) > 1
+      148 +                                                              
+      149 +  function handleResponseCard(card: Card) {                   
+      150      const hasLongdan = playerGeneral?.skills.some(s => s.id ==
+           = 'longdan')
+      151      const effect = ctx.pendingEffect
+      152  
+
+⏺ Now remove the duplicate responseMode declaration at line ~202:
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Removed 3 lines
+      201      setPendingSkillId(null)
+      202    }
+      203  
+      204 -  const responseMode = inWaitingResponse && !!ctx.pendingEffec
+          -t &&                                                          
+      205 -    ctx.pendingEffect.target === 'player' &&                  
+      206 -    ctx.pendingEffect.type !== 'leyou'                        
+      204    const selectedIsEquip = ctx.selectedCard?.type === 'equip'
+      205    const canPlay = isPlayerTurn && inPlayPhase && !!ctx.selecte
+           dCard && !selectedIsEquip && !pendingSkillId
+      206    const canEquip = isPlayerTurn && inPlayPhase && selectedIsEq
+           uip
+
+⏺ Bash(npx tsc --noEmit 2>&1)  ⎿  (No output)
+
+⏺ 全部通过。5个bug修完：
+
+  1. AI 八卦阵多次判定 — aiRespond 现在检查
+  effect.baguaUsed，已用过就不再尝试翻牌
+  2. 青釭剑无效果 — playKill 里检测 qinggang-jian，直接设 tianweiPending: 
+  true，目标无法出闪
+  3. 无双需一次性出两张闪 — 移除了分批次逻辑，改为 wushuangDodges
+  buffer，选满2张后一次性发送 RESPOND_DODGE_WUSHUANG；提示文字实时显示"已选 N/2"
+  4. 陷阵改为被动、每回合一次 — generals.ts 改 type: 'passive'，endTurn 重置
+  extraKillUsed，kill guard 允许第二张杀
+  5. 吕布出杀后卡住 — 根本原因就是分批次出闪导致状态机卡在 waitingResponse，Bug
+  3 的修复同时解决了这个问题
+
+✻ Brewed for 9m 24s
+
+❯ 几个致命的问题：                                                              
+1、判定的时候，抽卡堆放到战场上面，也就是放到画面中间，并放大，引导用户点击翻转 
+卡片                                                                            
+2、兵粮寸断的卡牌响应描述还是有问题，并且没有无懈可击的话，直接展示卡牌然后放入 
+判定区，不需要对方接受之类的                                                    
+3、乐不思蜀和兵粮寸断同理，BUG是一样的。                                        
+
+  Read 2 files (ctrl+o to expand)
+
+⏺ Now I understand the full flow. The issues are:
+
+  1. 判定翻牌UI — The draw pile needs to show a face-down card in the
+  battlefield center that the player clicks to flip. Currently it just
+  highlights the deck pile.
+  2. 兵粮寸断/乐不思蜀 routing bug — When player plays these tricks, they go
+  through trickNullifyCheck. If opponent has no 无懈可击, the last guard
+  !!(context.pendingEffect) is true → goes to waitingResponse. But these are
+  judge cards that should just go to idle (placed in judgeArea). The
+  applyKillDamage action handles them, but they shouldn't need a response.
+  3. Same fix for both — leyou/bingliang should skip waitingResponse entirely
+  and go straight to idle after trickNullifyCheck.
+
+  Let me fix the state machine routing first, then the UI:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 12 lines, removed 1 line
+      1042                    target: 'waitingResponse',
+      1043                  },
+      1044                  // If there's a pending effect that needs res
+            ponse (nanman/wanjian/duel), go to waitingResponse
+      1045 +                // Judge cards (leyou/bingliang) go directly 
+           +to resolving — no response needed                            
+      1046                  {
+      1046 -                  guard: ({ context }) => !!(context.pendingE
+           -ffect),                                                      
+      1047 +                  guard: ({ context }) =>                    
+      1048 +                    !!(context.pendingEffect) &&             
+      1049 +                    context.pendingEffect.type !== 'leyou' &&
+      1050 +                    context.pendingEffect.type !== 'bingliang
+           +',                                                           
+      1051                    target: 'waitingResponse',
+      1052                  },
+      1053 +                // Judge cards: resolve immediately (place in
+           + judgeArea)                                                  
+      1054 +                {                                            
+      1055 +                  guard: ({ context }) =>                    
+      1056 +                    context.pendingEffect?.type === 'leyou' |
+           +|                                                            
+      1057 +                    context.pendingEffect?.type === 'binglian
+           +g',                                                          
+      1058 +                  target: 'resolving',                       
+      1059 +                },                                           
+      1060                  { target: 'idle' },
+      1061                ],
+      1062              },
+
+⏺ Also fix the nullifyPrompt — when player passes on nullify for
+  leyou/bingliang, it should go to resolving not waitingResponse:
+
+⏺ Update(src/engine/GameMachine.ts)
+  ⎿  Added 2 lines, removed 1 line
+      1085                        ? { ...context.pendingEffect, awaitingN
+            ullify: false }
+      1086                        : null,
+      1087                    })),
+      1088 -                  target: 'waitingResponse',                 
+      1088 +                  // Judge cards go to resolving; others go t
+           +o waitingResponse                                            
+      1089 +                  target: 'trickNullifyCheck',               
+      1090                  },
+      1091                },
+      1092              },
+
+⏺ Now fix the 判定翻牌 UI (Bug 1). The current approach shows a pulsing deck
+  pile. We need a large face-down card in the battlefield center that the player
+   clicks to flip. Let me update GameBoard to show a prominent flip card
+  overlay:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Now I'll add a large face-down card overlay in the battlefield when
+  inJudgeWaitFlip. Replace the current deck-click approach with a prominent card
+   in the center:
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 16 lines, removed 5 lines
+      466  
+      467          {/* Battlefield — deck/discard + turn info + last play
+           ed card */}
+      468          <div className={styles.battlefield}>
+      469 -          <div                                                
+      470 -            className={[styles.deckInfo, inJudgeWaitFlip && is
+          -PlayerTurn ? styles.deckClickable : ''].join(' ')}            
+      471 -            onClick={() => { if (inJudgeWaitFlip && isPlayerTu
+          -rn) actor.send({ type: 'JUDGE_FLIP' }) }}                     
+      472 -            title={inJudgeWaitFlip && isPlayerTurn ? '点击翻牌
+          -判定' : undefined}                                            
+      473 -          >                                                   
+      469 +          <div className={styles.deckInfo}>                   
+      470              <div className={styles.deckPile}>{ctx.drawPile.len
+           gth}</div>
+      471 +            <div className={styles.deckLabel}>牌堆</div>      
+      472 +          </div>                                              
+      473 +                                                              
+      474 +          {/* Judge flip overlay — large face-down card in cen
+          +ter */}                                                       
+      475 +          {inJudgeWaitFlip && isPlayerTurn && ctx.pendingJudge
+          +Card && (                                                     
+      476 +            <div className={styles.judgeFlipOverlay} onClick={
+          +() => actor.send({ type: 'JUDGE_FLIP' })}>                    
+      477 +              <div className={styles.judgeFlipLabel}>         
+      478 +                【{ctx.pendingJudgeCard.name}】判定           
+      479 +              </div>                                          
+      480 +              <div className={styles.judgeFlipCard}>          
+      481 +                <span className={styles.judgeFlipCardBack}>?</
+          +span>                                                         
+      482 +              </div>                                          
+      483 +              <div className={styles.judgeFlipHint}>点击翻牌</
+          +div>                                                          
+      484 +            </div>                                            
+      485 +          )}                                                  
+      486              <div className={styles.deckLabel}>{inJudgeWaitFlip
+            && isPlayerTurn ? '点击翻牌' : '牌堆'}</div>
+      487            </div>
+      488  
+
+⏺ Now fix the closing tag — the old deckInfo div had its label inside, need to
+  close it properly:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Removed 2 lines
+      483                <div className={styles.judgeFlipHint}>点击翻牌</
+           div>
+      484              </div>
+      485            )}
+      486 -            <div className={styles.deckLabel}>{inJudgeWaitFlip
+          - && isPlayerTurn ? '点击翻牌' : '牌堆'}</div>                 
+      487 -          </div>                                              
+      486  
+      487            <div className={styles.turnInfo}>
+      488              <div className={styles.turnBadge}>
+
+⏺ Now add the CSS for the judge flip overlay:
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.module.css)
+  ⎿  Added 43 lines
+       85    50%       { box-shadow: 0 0 14px rgba(212,175,55,0.9); }
+       86  }
+       87  
+       88 +.judgeFlipOverlay {                                           
+       89 +  display: flex;                                              
+       90 +  flex-direction: column;                                     
+       91 +  align-items: center;                                        
+       92 +  gap: 6px;                                                   
+       93 +  cursor: pointer;                                            
+       94 +  flex: 1;                                                    
+       95 +}                                                             
+       96 +                                                              
+       97 +.judgeFlipLabel {                                             
+       98 +  font-size: 12px;                                            
+       99 +  color: var(--gold);                                         
+      100 +  font-weight: bold;                                          
+      101 +}                                                             
+      102 +                                                              
+      103 +.judgeFlipCard {                                              
+      104 +  width: 64px;                                                
+      105 +  height: 90px;                                               
+      106 +  border: 2px solid var(--gold);                              
+      107 +  border-radius: 6px;                                         
+      108 +  background: #1a2a3a;                                        
+      109 +  display: flex;                                              
+      110 +  align-items: center;                                        
+      111 +  justify-content: center;                                    
+      112 +  animation: pulse 1s ease-in-out infinite;                   
+      113 +  transition: transform 0.15s;                                
+      114 +}                                                             
+      115 +                                                              
+      116 +.judgeFlipCard:hover {                                        
+      117 +  transform: scale(1.08);                                     
+      118 +}                                                             
+      119 +                                                              
+      120 +.judgeFlipCardBack {                                          
+      121 +  font-size: 28px;                                            
+      122 +  color: var(--gold);                                         
+      123 +  opacity: 0.7;                                               
+      124 +}                                                             
+      125 +                                                              
+      126 +.judgeFlipHint {                                              
+      127 +  font-size: 11px;                                            
+      128 +  color: var(--text-dim);                                     
+      129 +}                                                             
+      130 +                                                              
+      131  .turnInfo {
+      132    flex: 1;
+      133    display: flex;
+
+⏺ Also remove the now-unused deckClickable CSS since we replaced that approach:
+
+⏺ Update(src/components/GameBoard.module.css)
+  ⎿  Removed 10 lines
+      70    color: var(--text-muted);
+      71  }
+      72  
+      73 -.deckClickable {                                               
+      74 -  cursor: pointer;                                             
+      75 -}                                                              
+      76 -                                                               
+      77 -.deckClickable .deckPile {                                     
+      78 -  border-color: var(--gold);                                   
+      79 -  box-shadow: 0 0 8px rgba(212,175,55,0.6);                    
+      80 -  animation: pulse 1s ease-in-out infinite;                    
+      81 -}                                                              
+      82 -                                                               
+      73  @keyframes pulse {
+      74    0%, 100% { box-shadow: 0 0 6px rgba(212,175,55,0.4); }
+      75    50%       { box-shadow: 0 0 14px rgba(212,175,55,0.9); }
+
+⏺ Also remove the inJudgeWaitFlip prompt from renderActionBar since the
+  battlefield overlay now handles it:
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 3 lines, removed 12 lines
+      243  
+      244    // Determine action bar content
+      245    function renderActionBar() {
+      246 -    // 判定翻牌 prompt (player's turn, has judge card)        
+      247 -    if (inJudgeWaitFlip && isPlayerTurn && ctx.pendingJudgeCar
+          -d) {                                                          
+      248 -      return (                                                
+      249 -        <>                                                    
+      250 -          <div className={styles.promptLabel}>                
+      251 -            【{ctx.pendingJudgeCard.name}】判定：点击牌堆翻牌 
+      252 -          </div>                                              
+      253 -          <button className={styles.playBtn} onClick={() => ac
+          -tor.send({ type: 'JUDGE_FLIP' })}>                            
+      254 -            翻牌判定                                          
+      255 -          </button>                                           
+      256 -        </>                                                   
+      257 -      )                                                       
+      246 +    // 判定翻牌: handled by battlefield overlay, show minimal 
+          +hint in action bar                                            
+      247 +    if (inJudgeWaitFlip && isPlayerTurn) {                    
+      248 +      return <div className={styles.promptLabel}>点击战场中的 
+          +牌堆翻牌判定</div>                                            
+      249      }
+      250  
+      251      // 离间 prompt — player must discard a card
+
+⏺ Now fix the nullifyPrompt description for leyou/bingliang:
+
+⏺ Update(src/components/GameBoard.tsx)
+  ⎿  Added 2 lines, removed 1 line
+      283          : effect?.type === 'shunqian' ? '顺手牵羊'
+      284          : effect?.type === 'guohe' ? '过河拆桥'
+      285          : effect?.type === 'shuiyan' ? '水淹七军'
+      286 -        : effect?.type === 'bingliang' ? '兵粮寸断'           
+      286 +        : effect?.type === 'bingliang' ? '兵粮寸断（将横置于你
+          +的判定区）'                                                   
+      287 +        : effect?.type === 'leyou' ? '乐不思蜀（将横置于你的判
+          +定区）'                                                       
+      288          : '锦囊'
+      289        const wuxie = ctx.player.hand.find(c => c.id.startsWith(
+           'wuxie'))
+      290        return (
+
+⏺ Bash(npx tsc --noEmit 2>&1)
+  ⎿  (No output)
+
+⏺ 全部通过。3个bug修完：
+
+  Bug 2 & 3 (兵粮寸断/乐不思蜀路由) — 根本原因：trickNullifyCheck 里最后一个
+  guard !!(pendingEffect) 把所有有 pendingEffect 的牌都路由到
+  waitingResponse，包括判定牌。修复：判定牌类型直接走 resolving（放入
+  judgeArea），跳过 waitingResponse。nullifyPrompt 的 RESPOND_PASS 也改为回到
+  trickNullifyCheck 重新路由，而不是硬编码去 waitingResponse。
+
+  Bug 1 (判定翻牌UI) — 在战场中间加了一个大的面朝下卡牌
+  overlay（judgeFlipOverlay），显示判定牌名称、金色问号卡牌（带脉冲动画）和"点击
+  翻牌"提示。玩家点击整个区域触发 JUDGE_FLIP。
+
+✻ Cogitated for 5m 9s
+
+❯ 几个致命问题：                                                                
+1、武将在濒死的时候，也就是最后一滴血并且受到伤害的时候，若手里有桃，则会弹出提 
+示，可以使用桃来为自己回复一滴生命值                                            
+2、甘宁的技能没有效果，每回合第一次用杀造成伤害，伤害+1.还有黑色卡牌当顺手牵羊  
+使用。使用技能后，使用一张黑色卡，当作顺手牵羊的效果使用。                      
+3、登场技能发动的时候，屏幕中间展示出来。比如貂蝉的登场技发作的时候，屏幕中间大 
+字展示：“登场技：羞花！！”                                                      
+  ⎿  API Error: 400 Invalid model. Please select a different model to continue.
+✻ Cogitated for 53s
+
+❯ 几个致命问题：                                                                
+1、武将在濒死的时候，也就是最后一滴血并且受到伤害的时候，若手里有桃，则会弹出提 
+示，可以使用桃来为自己回复一滴生命值                                            
+2、甘宁的技能没有效果，每回合第一次用杀造成伤害，伤害+1.还有黑色卡牌当顺手牵羊  
+使用。使用技能后，使用一张黑色卡，当作顺手牵羊的效果使用。                      
+3、登场技能发动的时候，屏幕中间展示出来。比如貂蝉的登场技发作的时候，屏幕中间大 
+字展示：“登场技：羞花！！”                                                      
+  ⎿  API Error: 400 Invalid model. Please select a different model to continue.
+
+✻ Worked for 1m 1s

@@ -1,17 +1,27 @@
 .portrait {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 110px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg3);
-  transition: border-color 0.2s;
+  gap: 10px;
+  min-width: 156px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(48, 54, 66, 0.88), rgba(25, 29, 36, 0.96));
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+.portrait:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.24);
 }
 
 .active {
   border-color: var(--gold);
+  box-shadow:
+    0 0 0 2px rgba(240, 192, 96, 0.16),
+    0 18px 34px rgba(0, 0, 0, 0.26);
 }
 
 .generalInfo {
@@ -22,7 +32,7 @@
 }
 
 .name {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: bold;
   color: var(--gold);
 }
@@ -47,9 +57,9 @@
 }
 
 .identity {
-  font-size: 9px;
-  padding: 1px 5px;
-  border-radius: 2px;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
   border: 1px solid;
 }
 
@@ -66,18 +76,18 @@
 .skills {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 6px;
 }
 
 .skillBtn {
-  font-size: 10px;
-  padding: 2px 6px;
-  border: 1px solid var(--border-light);
-  border-radius: 2px;
-  background: var(--bg2);
-  color: var(--text-dim);
+  font-size: 11px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #b7c1cb;
   text-align: center;
-  transition: border-color 0.15s, color 0.15s;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
 
 .skillBtn:not(:disabled):hover {
@@ -86,21 +96,21 @@
 }
 
 .skillBtn:disabled {
-  opacity: 0.6;
+  opacity: 0.42;
   cursor: default;
 }
 
 .equips {
   display: flex;
-  gap: 4px;
+  gap: 6px;
 }
 
 .equipSlot {
   flex: 1;
-  font-size: 9px;
-  padding: 2px 4px;
-  border: 1px dashed var(--border);
-  border-radius: 2px;
+  font-size: 10px;
+  padding: 6px 6px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
   color: var(--text-muted);
   text-align: center;
   white-space: nowrap;
@@ -112,12 +122,15 @@
   border-color: var(--blue);
   color: var(--blue);
   border-style: solid;
+  background: rgba(121, 170, 204, 0.08);
 }
 
-.handCount {
-  font-size: 10px;
-  color: var(--text-dim);
-  text-align: center;
+.equipActive {
+  border-color: var(--gold) !important;
+  color: var(--gold) !important;
+  box-shadow:
+    0 0 0 2px rgba(240, 192, 96, 0.22),
+    0 0 20px rgba(240, 192, 96, 0.18);
 }
 
 .bench {
@@ -128,16 +141,70 @@
 
 .benchCard {
   font-size: 10px;
-  padding: 3px 6px;
-  border: 1px solid var(--border);
-  border-radius: 2px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
   background: var(--bg2);
   color: var(--text-dim);
 }
 
 .benchHidden {
-  background: repeating-linear-gradient(
-    135deg, #222, #222 3px, #2a2a2a 3px, #2a2a2a 6px
-  );
   color: var(--text-muted);
+  font-style: italic;
+}
+
+.hearts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  justify-content: center;
+}
+
+.heartIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.judgeArea {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.judgeCard {
+  font-size: 9px;
+  padding: 4px 6px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: var(--bg2);
+  color: var(--gold);
+  transform: rotate(90deg);
+  transform-origin: center;
+  white-space: nowrap;
+}
+
+.handCount {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.skillActive {
+  border-color: var(--blue) !important;
+  color: var(--blue) !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  background: rgba(121, 170, 204, 0.1) !important;
+}
+
+.skillActive:hover {
+  background: #1a2a2a !important;
+}
+
+@media (max-width: 900px) {
+  .portrait {
+    width: 100%;
+    min-width: 0;
+  }
 }

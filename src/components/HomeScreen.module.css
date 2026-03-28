@@ -1,0 +1,132 @@
+.shell {
+  min-height: 100vh;
+  padding: 48px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  background:
+    radial-gradient(circle at top, rgba(240, 192, 96, 0.12), transparent 28%),
+    linear-gradient(180deg, #151515 0%, #101010 100%);
+}
+
+.hero {
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid rgba(240, 192, 96, 0.24);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(38, 32, 18, 0.96), rgba(20, 20, 20, 0.92));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.badge {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 192, 96, 0.35);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 20px;
+  font-size: clamp(40px, 8vw, 72px);
+  line-height: 1;
+  color: #f6deb0;
+}
+
+.subtitle {
+  max-width: 560px;
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: #d4c7a7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.primaryButton {
+  min-width: 180px;
+  padding: 14px 22px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #66501d 0%, #433211 100%);
+  color: #fff5db;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primaryButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(240, 192, 96, 0.2);
+}
+
+.note {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.featureGrid {
+  width: min(960px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.featureCard {
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+}
+
+.featureTitle {
+  font-size: 18px;
+  color: #f1d79a;
+}
+
+.featureDescription {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #b9b1a3;
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding: 24px 16px 40px;
+  }
+
+  .hero {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .actions {
+    align-items: stretch;
+  }
+
+  .primaryButton {
+    width: 100%;
+  }
+
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+}

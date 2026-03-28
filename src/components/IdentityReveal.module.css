@@ -1,0 +1,248 @@
+.shell {
+  min-height: 100vh;
+  padding: 48px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at top, rgba(240, 192, 96, 0.12), transparent 26%),
+    radial-gradient(circle at bottom right, rgba(192, 57, 43, 0.1), transparent 24%),
+    linear-gradient(180deg, #151515 0%, #101010 100%);
+}
+
+.stage {
+  width: min(1040px, 100%);
+  padding: 36px 32px;
+  border: 1px solid rgba(240, 192, 96, 0.22);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(38, 32, 18, 0.96), rgba(16, 18, 24, 0.94));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 192, 96, 0.35);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(36px, 7vw, 64px);
+  color: #f6deb0;
+  line-height: 1;
+}
+
+.hint {
+  font-size: 15px;
+  color: #cdbfa1;
+}
+
+.cards {
+  display: flex;
+  gap: 42px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 170px;
+  height: 250px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card:hover .cardInner {
+  transform: rotateY(14deg) translateY(-4px);
+}
+
+.cardInner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flipped .cardInner {
+  transform: rotateY(180deg) !important;
+}
+
+.otherFlipped {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.cardFront,
+.cardRear {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardFront {
+  border: 1px solid rgba(240, 192, 96, 0.25);
+  background:
+    radial-gradient(circle at top, rgba(240, 192, 96, 0.14), transparent 40%),
+    linear-gradient(180deg, #2d2414 0%, #1a1713 100%);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+.cardSeal {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(240, 192, 96, 0.3);
+  color: var(--gold);
+  font-size: 30px;
+  background: rgba(240, 192, 96, 0.08);
+}
+
+.cardBack {
+  margin-top: 18px;
+  color: #d4c7a7;
+  font-size: 22px;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+}
+
+.cardRear {
+  transform: rotateY(180deg);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+.identityLabel {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding-left: 0.12em;
+}
+
+.spy {
+  background: linear-gradient(180deg, #371312 0%, #220f0f 100%);
+  border: 1px solid rgba(192, 57, 43, 0.34);
+  color: #f0a9a1;
+}
+
+.lord {
+  background: linear-gradient(180deg, #423015 0%, #231b12 100%);
+  border: 1px solid rgba(240, 192, 96, 0.34);
+  color: #f8dfaa;
+}
+
+.identityIcon {
+  margin-top: 16px;
+  font-size: 56px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.identityTip {
+  margin-top: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.result {
+  min-width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 28px;
+  border-radius: 22px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.spyResult {
+  border: 1px solid rgba(192, 57, 43, 0.32);
+  background: linear-gradient(180deg, rgba(58, 19, 18, 0.92), rgba(28, 12, 13, 0.92));
+}
+
+.lordResult {
+  border: 1px solid rgba(240, 192, 96, 0.28);
+  background: linear-gradient(180deg, rgba(65, 46, 17, 0.92), rgba(31, 23, 13, 0.92));
+}
+
+.resultEyebrow {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.resultTitle {
+  font-size: 40px;
+  font-weight: 700;
+  color: #f5e1b3;
+}
+
+.resultDesc {
+  font-size: 14px;
+  color: #d0c7bb;
+}
+
+.btn {
+  margin-top: 6px;
+  padding: 12px 28px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #66501d 0%, #433211 100%);
+  color: #fff5db;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding: 24px 16px 40px;
+  }
+
+  .stage {
+    padding: 28px 18px;
+    border-radius: 22px;
+  }
+
+  .card {
+    width: 146px;
+    height: 214px;
+  }
+
+  .result {
+    min-width: 100%;
+  }
+}

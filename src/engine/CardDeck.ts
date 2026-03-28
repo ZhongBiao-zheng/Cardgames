@@ -103,18 +103,16 @@ export function drawCards(
   count: number,
   discardPile: Card[] = [],
 ): { drawn: Card[]; remaining: Card[]; newDiscard: Card[] } {
+  // If draw pile doesn't have enough cards, append reshuffled discard BELOW remaining draw pile
   let pile = [...drawPile];
   let discard = [...discardPile];
-  const drawn: Card[] = [];
 
-  for (let i = 0; i < count; i++) {
-    if (pile.length === 0) {
-      if (discard.length === 0) break; // nothing left
-      pile = shuffle(discard);
-      discard = [];
-    }
-    drawn.push(pile.shift()!);
+  if (pile.length < count && discard.length > 0) {
+    const reshuffled = shuffle(discard);
+    pile = [...pile, ...reshuffled];
+    discard = [];
   }
 
+  const drawn = pile.splice(0, count);
   return { drawn, remaining: pile, newDiscard: discard };
 }

@@ -1,27 +1,45 @@
 import { memo, useState } from 'react'
+import type { MouseEvent } from 'react'
 import type { Card, PendingEffect } from '../engine/types'
+import { getCardSubtypeLabel, getCardTypeLabel, getSuitColor, getSuitSymbol } from './detailMeta'
 import styles from './HandCards.module.css'
+
+export interface HandCardVisualState {
+  disabled?: boolean
+  highlighted?: boolean
+  reason?: string
+}
 
 interface Props {
   cards: Card[]
   selectedCard: Card | null
-  onSelect: (card: Card) => void
-  onPlay: (card: Card) => void
+  onSelect: (card: Card) => void          // toggle selection (normal play mode)
+  onResponseCard: (card: Card) => void    // direct play in response mode
+  onInspect: (card: Card) => void
   onDiscard: (cards: Card[]) => void
   discardMode: boolean
   discardCount: number
   responseMode: boolean
   pendingEffect: PendingEffect | null
+  highlightedCardIds?: string[]
+  cardStates?: Record<string, HandCardVisualState>
+  onHoverCard?: (card: Card, event: MouseEvent<HTMLElement>) => void
+  onHoverEnd?: () => void
 }
 
 function HandCards({
-  cards, selectedCard: _selectedCard, onSelect: _onSelect, onPlay, onDiscard,
-  discardMode, discardCount, responseMode, pendingEffect,
+  cards, selectedCard, onSelect, onResponseCard, onInspect, onDiscard,
+  discardMode, discardCount, responseMode, pendingEffect, highlightedCardIds = [], cardStates = {},
+  onHoverCard, onHoverEnd,
 }: Props) {
   const [discardSelected, setDiscardSelected] = useState<string[]>([])
-  const [equipMenuCard, setEquipMenuCard] = useState<Card | null>(null)
 
   function handleCardClick(card: Card) {
+    const cardState = cardStates[card.id]
+    onInspect(card)
+
+    if (cardState?.disabled) return
+
     if (discardMode) {
       setDiscardSelected(prev =>
         prev.includes(card.id)
@@ -32,16 +50,11 @@ function HandCards({
     }
 
     if (responseMode) {
-      onPlay(card)
+      onResponseCard(card)
       return
     }
 
-    if (card.type === 'equip') {
-      setEquipMenuCard(card)
-      return
-    }
-
-    onPlay(card)
+    onSelect(card)
   }
 
   function confirmDiscard() {
@@ -55,15 +68,6 @@ function HandCards({
     if (card.type === 'trick') return styles.trickCard
     return styles.basicCard
   }
-
-  function suitColor(suit: string): string {
-    return suit === 'heart' || suit === 'diamond' ? '#c0392b' : '#222'
-  }
-
-  function suitSymbol(suit: string): string {
-    return { spade: '♠', heart: '♥', diamond: '♦', club: '♣' }[suit] ?? ''
-  }
-
   return (
     <div className={styles.container}>
       {discardMode && (
@@ -81,14 +85,20 @@ function HandCards({
 
       {responseMode && pendingEffect && (
         <div className={styles.responsePrompt}>
-          {pendingEffect.type === 'kill' ? '请打出【闪】，或点击"不响应"' : '请打出【杀】响应决斗'}
+          {pendingEffect.type === 'kill'
+            ? `点击【闪】响应${(pendingEffect.dodgesRequired ?? 1) > 1 ? '（需两张）' : ''}，或点"不响应"受伤`
+            : pendingEffect.type === 'duel'
+            ? `点击【杀】响应决斗${(pendingEffect.killsRequired ?? 1) > 1 ? '（需两张）' : ''}，或点"不响应"受伤`
+            : '点击【杀】响应，或点"不响应"受伤'}
         </div>
       )}
 
       <div className={styles.cards}>
         {cards.map(card => {
-          const isSelected = _selectedCard?.id === card.id
+          const cardState = cardStates[card.id]
+          const isSelected = selectedCard?.id === card.id || highlightedCardIds.includes(card.id)
           const isDiscardSelected = discardSelected.includes(card.id)
+          const isDisabled = !!cardState?.disabled
           return (
             <div
               key={card.id}
@@ -97,27 +107,28 @@ function HandCards({
                 cardBg(card),
                 isSelected ? styles.selected : '',
                 isDiscardSelected ? styles.discardMark : '',
+                cardState?.highlighted ? styles.highlighted : '',
+                isDisabled ? styles.disabled : '',
               ].join(' ')}
+              title={cardState?.reason}
               onClick={() => handleCardClick(card)}
+              onMouseEnter={event => onHoverCard?.(card, event)}
+              onMouseLeave={onHoverEnd}
             >
-              <span className={styles.suit} style={{ color: suitColor(card.suit) }}>
-                {suitSymbol(card.suit)}
+              <div className={styles.cardRibbon}>
+                <span className={styles.cardType}>{getCardTypeLabel(card)}</span>
+                <span className={styles.cardSubtype}>{getCardSubtypeLabel(card)}</span>
+              </div>
+              <span className={styles.suit} style={{ color: getSuitColor(card.suit) }}>
+                {getSuitSymbol(card.suit)}
               </span>
+              <span className={styles.numTop} style={{ color: getSuitColor(card.suit) }}>{card.number}</span>
               <span className={styles.cardName}>{card.name}</span>
-              <span className={styles.num}>{card.number}</span>
+              <span className={styles.num} style={{ color: getSuitColor(card.suit) }}>{card.number}</span>
             </div>
           )
         })}
       </div>
-
-      {/* Equipment menu */}
-      {equipMenuCard && (
-        <div className={styles.equipMenu}>
-          <p>装备：{equipMenuCard.name}</p>
-          <button onClick={() => { onPlay(equipMenuCard); setEquipMenuCard(null) }}>装备</button>
-          <button onClick={() => setEquipMenuCard(null)}>取消</button>
-        </div>
-      )}
     </div>
   )
 }

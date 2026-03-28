@@ -1,0 +1,124 @@
+.empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  margin-top: 72px;
+  line-height: 2;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sectionLabel {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8b98a7;
+}
+
+.cardPreview {
+  width: 100%;
+  min-height: 220px;
+  border: 2px solid rgba(240, 192, 96, 0.4);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.78), rgba(245, 240, 232, 0.96) 60%),
+    linear-gradient(180deg, #fff7ea, #ecdcc1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 10px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+}
+
+.previewTop {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.typeBadge,
+.subtypeBadge {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.typeBadge {
+  border: 1px solid rgba(129, 84, 26, 0.28);
+  color: #784d15;
+  background: rgba(255, 247, 230, 0.9);
+}
+
+.subtypeBadge {
+  border: 1px solid rgba(192, 57, 43, 0.24);
+  color: #9f3027;
+  background: rgba(255, 238, 237, 0.86);
+}
+
+.suit {
+  font-size: 34px;
+  position: absolute;
+  top: 60px;
+  left: 18px;
+}
+
+.cardName {
+  font-size: 36px;
+  font-weight: bold;
+  color: #222;
+  letter-spacing: 0.08em;
+}
+
+.num {
+  font-size: 26px;
+  color: #7a6141;
+  position: absolute;
+  bottom: 16px;
+  right: 18px;
+  font-weight: 700;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid rgba(121, 170, 204, 0.24);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(121, 170, 204, 0.08);
+}
+
+.metaLabel {
+  font-size: 12px;
+  color: #8ca0b5;
+}
+
+.metaValue {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.desc {
+  font-size: 14px;
+  color: #dbe2ec;
+  line-height: 1.8;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(34, 34, 34, 0.94), rgba(20, 20, 20, 0.96));
+}

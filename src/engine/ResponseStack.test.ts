@@ -13,6 +13,18 @@ function makeCtx(stack: GameContext['responseStack'] = []): GameContext {
     responseStack: stack,
     pendingEffect: null,
     selectedCard: null,
+    selectedCards: [],
+    lastPlayedCard: null,
+    lastDiscardedCard: null,
+    guanxingCards: null,
+    pendingJudgeCard: null,
+    pendingDeath: null,
+    entrySkillAnnounce: null,
+    forceTurnEnd: false,
+    pendingDamage: null,
+    guicaiActive: false,
+    skipPlayPhase: false,
+    skipDrawPhase: false,
     log: [],
   };
   const playerState = {
@@ -28,6 +40,7 @@ function makeCtx(stack: GameContext['responseStack'] = []): GameContext {
     judgeArea: [],
     killCount: 0,
     extraKillUsed: false,
+    zhihengUsed: false,
   };
   return { ...base, player: playerState, opponent: { ...playerState, identity: 'lord' as const } };
 }
