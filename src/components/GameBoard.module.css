@@ -89,15 +89,14 @@
 
 .aiZone {
   border: 1px solid rgba(121, 170, 204, 0.24);
-  border-radius: 18px;
-  padding: 14px;
+  border-radius: var(--radius-md);
   background: linear-gradient(180deg, rgba(31, 39, 51, 0.92), rgba(23, 29, 37, 0.96));
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
 }
 
 .battlefield {
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   padding: 16px;
   display: flex;
   align-items: center;
@@ -106,6 +105,7 @@
   background:
     linear-gradient(180deg, rgba(40, 32, 22, 0.9), rgba(27, 23, 17, 0.96));
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
+  position: relative;
 }
 
 .deckInfo {
@@ -120,8 +120,7 @@
   width: 56px;
   height: 76px;
   border: 1px solid var(--border-light);
-  border-radius: 10px;
-  background: var(--bg3);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -140,11 +139,20 @@
 }
 
 .judgeFlipOverlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  flex: 1;
+  gap: 8px;
+  background: rgba(10, 8, 4, 0.75);
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(240, 192, 96, 0.3);
+  backdrop-filter: blur(4px);
 }
 
 .judgeFlipOverlayClickable {
@@ -162,16 +170,16 @@
 }
 
 .judgeFlipCard {
-  width: 64px;
-  height: 90px;
+  width: 88px;
+  height: 124px;
   border: 2px solid var(--gold);
-  border-radius: 6px;
-  background: #1a2a3a;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
   animation: pulse 1s ease-in-out infinite;
   transition: transform 0.15s;
+  background: #1a1a1a;
 }
 
 .judgeFlipCard:hover {
@@ -183,9 +191,9 @@
 }
 
 .judgeFlipCardBack {
-  font-size: 28px;
+  font-size: 40px;
   color: var(--gold);
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .judgeFlipHint {
@@ -215,7 +223,7 @@
   color: var(--text-dim);
   border: 1px solid var(--border);
   padding: 3px 10px;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
 }
 
 .discardPile {
@@ -230,8 +238,7 @@
   width: 56px;
   height: 76px;
   border: 1px solid var(--border-light);
-  border-radius: 10px;
-  background: #2a2020;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -243,7 +250,7 @@
 
 .playerZone {
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border-radius: var(--radius-md);
   padding: 16px;
   background: #1e1e1e;
   display: flex;
@@ -262,8 +269,8 @@
 .playBtn {
   padding: 10px 14px;
   border: 1px solid var(--gold);
-  border-radius: 12px;
-  background: #2a2500;
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--gold);
   font-size: 13px;
   font-weight: bold;
@@ -278,7 +285,7 @@
 .endTurnBtn {
   padding: 10px 14px;
   border: 1px solid var(--red);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--red);
   font-size: 12px;
@@ -301,7 +308,7 @@
   color: var(--text-dim);
   border: 1px solid var(--border);
   padding: 3px 10px;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
 }
 
 @keyframes cardPlay {
@@ -315,8 +322,8 @@
   width: 66px;
   height: 92px;
   border: 2px solid var(--gold);
-  border-radius: 12px;
-  background: #f5f0e8;
+  border-radius: var(--radius-md);
+  background: #f5f0e0;
   color: #222;
   display: flex;
   flex-direction: column;
@@ -399,8 +406,7 @@
 .gameOver button {
   padding: 12px 24px;
   border: 1px solid var(--gold);
-  border-radius: 4px;
-  background: #2a2500;
+  border-radius: var(--radius-sm);
   color: var(--gold);
   font-size: 16px;
   cursor: pointer;
@@ -419,7 +425,7 @@
 .discardModal {
   background: var(--bg3);
   border: 2px solid var(--gold);
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   padding: 18px;
   max-width: 600px;
   width: 90vw;
@@ -448,8 +454,7 @@
   width: 64px;
   height: 88px;
   border: 1px solid var(--border-light);
-  border-radius: 10px;
-  background: #f5f0e8;
+  border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -486,7 +491,7 @@
   .battlefield,
   .playerZone {
     padding: 12px;
-    border-radius: 16px;
+    border-radius: var(--radius-md);
   }
 
   .playerZone {

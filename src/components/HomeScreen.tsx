@@ -26,7 +26,7 @@ export default function HomeScreen({ onStart }: Props) {
         <div className={styles.badge}>Browser Demo</div>
         <h1 className={styles.title}>三国杀 1v1</h1>
         <p className={styles.subtitle}>
-          身份、选将、出场顺序，一套流程打完一局 1v1。
+          抽身份 --〉选将出场顺序 --〉开始游戏，一套流程打完一局 1v1。
         </p>
 
         <div className={styles.actions}>

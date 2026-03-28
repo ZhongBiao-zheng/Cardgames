@@ -1,0 +1,401 @@
+/* DraftScreen — two-column layout: left=draft, right=detail */
+
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(240, 192, 96, 0.08), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(192, 57, 43, 0.08), transparent 28%),
+    linear-gradient(180deg, #111 0%, #171717 100%);
+}
+
+/* ── Left: draft area ─────────────────────────── */
+
+.container {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(28px, 5vw, 48px);
+  color: #f3e0bb;
+  line-height: 1;
+}
+
+.identities {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.identityCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  min-width: 96px;
+  transition: border-color 0.2s;
+}
+
+.identityActive {
+  border-color: rgba(240, 192, 96, 0.35);
+  background: rgba(240, 192, 96, 0.06);
+}
+
+.lordCard .identityRole { color: var(--gold); }
+.spyCard .identityRole { color: #f09186; }
+
+.identitySide {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.identityRole {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.identityHint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Guide banner ─────────────────────────────── */
+
+.guideBanner {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(240, 192, 96, 0.22);
+  background: rgba(240, 192, 96, 0.05);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.guideTitle {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.guideText {
+  font-size: 13px;
+  color: #ccc4b4;
+}
+
+/* ── Section ──────────────────────────────────── */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+}
+
+/* ── General cards grid ───────────────────────── */
+
+.pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.generalCard {
+  width: 100px;
+  padding: 12px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(38, 42, 52, 0.92), rgba(22, 26, 34, 0.96));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: default;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  position: relative;
+  user-select: none;
+}
+
+.selectable {
+  cursor: pointer;
+}
+
+.selectable:hover {
+  border-color: rgba(240, 192, 96, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.selectedCard {
+  border-color: var(--gold) !important;
+  background: linear-gradient(180deg, rgba(55, 46, 18, 0.92), rgba(30, 24, 10, 0.96)) !important;
+  box-shadow: 0 0 0 2px rgba(240, 192, 96, 0.2), 0 10px 24px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px);
+}
+
+.focused {
+  border-color: rgba(240, 192, 96, 0.55);
+  box-shadow: 0 0 0 1px rgba(240, 192, 96, 0.15), 0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+.picked {
+  opacity: 0.46;
+  cursor: default;
+}
+
+.picked:hover {
+  transform: none;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.faceDown {
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+  background: linear-gradient(180deg, rgba(30, 25, 16, 0.92), rgba(18, 15, 10, 0.96));
+  border-color: rgba(240, 192, 96, 0.14);
+}
+
+.unknown {
+  font-size: 28px;
+  color: rgba(240, 192, 96, 0.45);
+  font-weight: 700;
+}
+
+.faceDownHint {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.genName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.genRole {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.genHp {
+  font-size: 11px;
+  color: #f09186;
+}
+
+.genSkills {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+.pickedBy {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--text-dim);
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  align-self: flex-start;
+}
+
+.privateCard {
+  border-color: rgba(240, 192, 96, 0.18);
+  background: linear-gradient(180deg, rgba(40, 34, 16, 0.92), rgba(22, 18, 8, 0.96));
+}
+
+.dragging {
+  opacity: 0.5;
+  transform: scale(0.96);
+}
+
+.orderNum {
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* ── Action bar ───────────────────────────────── */
+
+.actionBar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.status {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.btn {
+  padding: 10px 22px;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #66501d 0%, #433211 100%);
+  color: #fff5db;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(240, 192, 96, 0.18);
+}
+
+/* ── Right: detail panel ──────────────────────── */
+
+.detailPanel {
+  width: 280px;
+  min-width: 280px;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(22, 26, 34, 0.96), rgba(14, 16, 22, 0.98));
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.detailContent {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detailName {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.detailMeta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.detailRole {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(240, 192, 96, 0.35);
+  color: var(--gold);
+}
+
+.detailHp {
+  font-size: 12px;
+  color: #f09186;
+}
+
+.detailSkills {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skillEntry {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skillHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.skillName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e8d5a6;
+}
+
+.skillType {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(121, 170, 204, 0.4);
+  color: #79a;
+}
+
+.skillDesc {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.detailEmpty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 2;
+}
+
+/* ── Responsive ───────────────────────────────── */
+
+@media (max-width: 860px) {
+  .wrapper {
+    flex-direction: column;
+  }
+
+  .detailPanel {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+}

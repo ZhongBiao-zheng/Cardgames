@@ -54,7 +54,7 @@
 
 .modeCard,
 .sidePanel {
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
 }
@@ -102,11 +102,17 @@
   margin-top: 24px;
   padding: 14px 22px;
   border: 1px solid var(--gold);
-  border-radius: 14px;
-  background: linear-gradient(180deg, #67501b 0%, #43300f 100%);
-  color: #fff4da;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--gold);
   font-size: 16px;
   font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.enterButton:hover {
+  background: rgba(240, 192, 96, 0.1);
 }
 
 .sidePanel {
@@ -137,8 +143,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
   color: var(--text);
 }
 
@@ -167,7 +172,7 @@
 
   .modeCard,
   .sidePanel {
-    border-radius: 20px;
+    border-radius: var(--radius-lg);
   }
 
   .modeCard {

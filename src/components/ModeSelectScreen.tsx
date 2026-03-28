@@ -31,9 +31,9 @@ export default function ModeSelectScreen({ onBack, onSelectMode }: Props) {
             单人对战模式，完整体验身份、选将与对局流程。
           </p>
           <ul className={styles.modeMeta}>
-            <li>对手：规则型对手</li>
-            <li>流程：身份 / 选将 / 开战</li>
-            <li>节奏：单局快速完成</li>
+            <li>对手：单机AI</li>
+            <li>流程：身份 -》 选将 -》开战</li>
+            <li>节奏：5分钟一局</li>
           </ul>
           <button className={styles.enterButton} onClick={onSelectMode}>
             进入对局

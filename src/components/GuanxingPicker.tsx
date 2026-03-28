@@ -30,18 +30,6 @@ export default function GuanxingPicker({ cards, onConfirm, onSkip }: Props) {
     })
   }
 
-  function moveWithin(zone: Zone, index: number, direction: -1 | 1) {
-    const setter = zone === 'top' ? setTopIds : setBottomIds
-    setter(prev => {
-      const nextIndex = index + direction
-      if (nextIndex < 0 || nextIndex >= prev.length) return prev
-      const next = [...prev]
-      const [cardId] = next.splice(index, 1)
-      next.splice(nextIndex, 0, cardId)
-      return next
-    })
-  }
-
   function handleConfirm() {
     onConfirm(
       topIds.map(id => cardMap[id]),
@@ -65,7 +53,7 @@ export default function GuanxingPicker({ cards, onConfirm, onSkip }: Props) {
         <div className={styles.zoneCards}>
           {ids.length === 0 ? (
             <div className={styles.emptySlot}>
-              {isTop ? '点下方卡牌加入牌堆顶' : '未置顶的牌会留在这里'}
+              {isTop ? '点击下方卡牌将其移至牌堆顶' : '未置顶的牌会留在这里'}
             </div>
           ) : (
             ids.map((id, index) => {
@@ -73,38 +61,17 @@ export default function GuanxingPicker({ cards, onConfirm, onSkip }: Props) {
               if (!card) return null
 
               return (
-                <div key={id} className={[styles.card, isTop ? styles.cardTop : styles.cardBottom].join(' ')}>
+                <div
+                  key={id}
+                  className={[styles.card, isTop ? styles.cardTop : styles.cardBottom].join(' ')}
+                  onClick={() => moveCard(id, isTop ? 'bottom' : 'top')}
+                >
                   <div className={styles.cardBadge}>#{index + 1}</div>
                   <span className={styles.suit} style={{ color: getSuitColor(card.suit) }}>
                     {getSuitSymbol(card.suit)}
                   </span>
                   <span className={styles.name}>{card.name}</span>
                   <span className={styles.num} style={{ color: getSuitColor(card.suit) }}>{card.number}</span>
-
-                  <div className={styles.cardActions}>
-                    <button
-                      className={styles.swapBtn}
-                      onClick={() => moveCard(id, isTop ? 'bottom' : 'top')}
-                    >
-                      {isTop ? '置底' : '置顶'}
-                    </button>
-                    <div className={styles.orderActions}>
-                      <button
-                        className={styles.orderBtn}
-                        disabled={index === 0}
-                        onClick={() => moveWithin(zone, index, -1)}
-                      >
-                        ←
-                      </button>
-                      <button
-                        className={styles.orderBtn}
-                        disabled={index === ids.length - 1}
-                        onClick={() => moveWithin(zone, index, 1)}
-                      >
-                        →
-                      </button>
-                    </div>
-                  </div>
                 </div>
               )
             })
@@ -120,7 +87,7 @@ export default function GuanxingPicker({ cards, onConfirm, onSkip }: Props) {
         <div className={styles.header}>
           <div className={styles.eyebrow}>诸葛亮</div>
           <div className={styles.title}>观星</div>
-          <div className={styles.subtitle}>上方是牌堆顶。越靠左，越先摸到。</div>
+          <div className={styles.subtitle}>点击卡牌在牌堆顶和牌堆底之间移动。</div>
         </div>
 
         <div className={styles.zones}>

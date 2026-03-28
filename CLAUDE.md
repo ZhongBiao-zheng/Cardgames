@@ -54,3 +54,8 @@ turnStart → judgePhase → judgeWaitFlip (interactive) → guanxingCheck → g
 - 无双 (`dodgesRequired: 2`) requires `RESPOND_DODGE_WUSHUANG` with 2 cards at once — no incremental path.
 - 青釭剑 sets `tianweiPending: true` in `playKill` (same flag as 天威, blocks dodge).
 - 陷阵 is passive, per-turn (`extraKillUsed` reset in `endTurn`).
+
+## Design System
+Always read `DESIGN.md` before making any visual or UI decisions.
+All colors, border-radius, spacing, and aesthetic direction are defined there.
+Use CSS variables (`--radius-sm/md/lg/pill`, `--space-1` through `--space-7`) — never raw px values.

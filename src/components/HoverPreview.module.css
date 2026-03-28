@@ -4,7 +4,7 @@
   width: min(280px, calc(100vw - 24px));
   pointer-events: none;
   border: 1px solid rgba(240, 192, 96, 0.5);
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   background:
     linear-gradient(180deg, rgba(33, 39, 49, 0.98), rgba(16, 20, 27, 0.98));
   box-shadow:
@@ -100,7 +100,7 @@
 
 .skillEntry {
   border: 1px solid rgba(121, 170, 204, 0.25);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 10px;
   background: rgba(121, 170, 204, 0.08);
 }

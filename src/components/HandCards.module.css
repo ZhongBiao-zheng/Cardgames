@@ -20,7 +20,7 @@
   color: var(--gold);
   padding: 10px 12px;
   border: 1px solid rgba(240, 192, 96, 0.28);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: rgba(240, 192, 96, 0.08);
 }
 
@@ -44,12 +44,10 @@
   width: 92px;
   min-height: 134px;
   border: 1px solid rgba(36, 36, 36, 0.26);
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
   font-size: 13px;
   font-weight: bold;
   cursor: pointer;
@@ -129,60 +127,40 @@
   color: #333;
 }
 
-.cardRibbon {
+.suit {
+  font-size: 20px;
   position: absolute;
   top: 8px;
   left: 8px;
-  right: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.cardType,
-.cardSubtype {
-  align-self: flex-start;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 10px;
   line-height: 1;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(30, 35, 40, 0.08);
-}
-
-.cardSubtype {
-  background: rgba(31, 41, 51, 0.08);
-}
-
-.suit {
-  font-size: 22px;
-  position: absolute;
-  top: 44px;
-  left: 10px;
-}
-
-.numTop {
-  position: absolute;
-  top: 48px;
-  right: 12px;
-  font-size: 14px;
-  font-weight: 700;
 }
 
 .cardName {
   font-size: 18px;
+  font-weight: 700;
   line-height: 1.2;
   text-align: center;
   max-width: 68px;
   word-break: break-all;
-  margin-top: 18px;
+}
+
+.cardTypeLabel {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-size: 10px;
+  font-weight: 400;
+  color: inherit;
+  opacity: 0.55;
+  line-height: 1;
 }
 
 .num {
-  font-size: 18px;
+  font-size: 14px;
+  font-weight: 700;
   position: absolute;
-  bottom: 10px;
-  right: 12px;
+  bottom: 8px;
+  right: 8px;
 }
 
 .equipMenu {
@@ -192,7 +170,7 @@
   transform: translate(-50%, -50%);
   background: var(--bg3);
   border: 1px solid var(--gold);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -211,7 +189,7 @@
   width: 100%;
   padding: 6px;
   border: 1px solid var(--border-light);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   background: var(--bg2);
   color: var(--text);
   font-size: 13px;
@@ -226,7 +204,7 @@
   .card {
     width: 78px;
     min-height: 116px;
-    border-radius: 14px;
+    border-radius: var(--radius-md);
   }
 
   .cardName {
@@ -235,12 +213,10 @@
   }
 
   .suit {
-    font-size: 18px;
-    top: 42px;
+    font-size: 16px;
   }
 
-  .num,
-  .numTop {
-    font-size: 13px;
+  .num {
+    font-size: 12px;
   }
 }

@@ -23,7 +23,7 @@
   width: 100%;
   min-height: 220px;
   border: 2px solid rgba(240, 192, 96, 0.4);
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   background:
     radial-gradient(circle at top, rgba(255, 255, 255, 0.78), rgba(245, 240, 232, 0.96) 60%),
     linear-gradient(180deg, #fff7ea, #ecdcc1);
@@ -98,7 +98,7 @@
   justify-content: space-between;
   gap: 10px;
   border: 1px solid rgba(121, 170, 204, 0.24);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 10px 12px;
   background: rgba(121, 170, 204, 0.08);
 }
@@ -118,7 +118,7 @@
   color: #dbe2ec;
   line-height: 1.8;
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   padding: 14px;
   background: linear-gradient(180deg, rgba(34, 34, 34, 0.94), rgba(20, 20, 20, 0.96));
 }

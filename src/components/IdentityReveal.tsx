@@ -19,8 +19,8 @@ export default function IdentityReveal({ onDone }: Props) {
   const playerIsSpy = flipped === spyPos
   const identity = playerIsSpy ? '内奸' : '主公'
   const identityDesc = playerIsSpy
-    ? '先手，首回合少摸1张。'
-    : '后手，对手先行动。'
+    ? '先手行动，首回合少摸1张牌。目标是消灭主公取得胜利。'
+    : '后手迎战，对手率先出牌。目标是消灭内奸取得胜利。'
 
   return (
     <main className={styles.shell}>
@@ -47,7 +47,6 @@ export default function IdentityReveal({ onDone }: Props) {
               >
                 <div className={styles.cardInner}>
                   <div className={styles.cardFront}>
-                    <div className={styles.cardSeal}>汉</div>
                     <div className={styles.cardBack}>身份</div>
                   </div>
                   <div className={styles.cardRear}>
@@ -56,10 +55,6 @@ export default function IdentityReveal({ onDone }: Props) {
                       isSpy ? styles.spy : styles.lord,
                     ].join(' ')}>
                       {isSpy ? '内奸' : '主公'}
-                    </div>
-                    <div className={styles.identityIcon}>{isSpy ? '锋' : '令'}</div>
-                    <div className={styles.identityTip}>
-                      {isSpy ? '先手' : '后手'}
                     </div>
                   </div>
                 </div>

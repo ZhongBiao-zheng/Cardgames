@@ -5,7 +5,7 @@
   min-width: 156px;
   padding: 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   background:
     linear-gradient(180deg, rgba(48, 54, 66, 0.88), rgba(25, 29, 36, 0.96));
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
@@ -83,7 +83,7 @@
   font-size: 11px;
   padding: 6px 8px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.04);
   color: #b7c1cb;
   text-align: center;
@@ -109,8 +109,8 @@
   flex: 1;
   font-size: 10px;
   padding: 6px 6px;
-  border: 1px dashed rgba(255, 255, 255, 0.16);
-  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
   color: var(--text-muted);
   text-align: center;
   white-space: nowrap;
@@ -143,7 +143,7 @@
   font-size: 10px;
   padding: 5px 8px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--bg2);
   color: var(--text-dim);
 }
@@ -176,10 +176,10 @@
   font-size: 9px;
   padding: 4px 6px;
   border: 1px solid var(--gold);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--bg2);
   color: var(--gold);
-  transform: rotate(90deg);
+  transform: rotate(-90deg);
   transform-origin: center;
   white-space: nowrap;
 }

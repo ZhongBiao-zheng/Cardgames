@@ -1,7 +1,7 @@
 import { memo, useState } from 'react'
 import type { MouseEvent } from 'react'
 import type { Card, PendingEffect } from '../engine/types'
-import { getCardSubtypeLabel, getCardTypeLabel, getSuitColor, getSuitSymbol } from './detailMeta'
+import { getCardTypeLabel, getSuitColor, getSuitSymbol } from './detailMeta'
 import styles from './HandCards.module.css'
 
 export interface HandCardVisualState {
@@ -115,15 +115,11 @@ function HandCards({
               onMouseEnter={event => onHoverCard?.(card, event)}
               onMouseLeave={onHoverEnd}
             >
-              <div className={styles.cardRibbon}>
-                <span className={styles.cardType}>{getCardTypeLabel(card)}</span>
-                <span className={styles.cardSubtype}>{getCardSubtypeLabel(card)}</span>
-              </div>
               <span className={styles.suit} style={{ color: getSuitColor(card.suit) }}>
                 {getSuitSymbol(card.suit)}
               </span>
-              <span className={styles.numTop} style={{ color: getSuitColor(card.suit) }}>{card.number}</span>
               <span className={styles.cardName}>{card.name}</span>
+              <span className={styles.cardTypeLabel}>{getCardTypeLabel(card)}</span>
               <span className={styles.num} style={{ color: getSuitColor(card.suit) }}>{card.number}</span>
             </div>
           )

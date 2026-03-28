@@ -126,10 +126,12 @@ export default function GameBoard({ actor }: Props) {
   const playerGeneral = GENERALS[ctx.player.selectedGenerals[ctx.player.currentGeneralIndex]]
   const opponentGeneral = GENERALS[ctx.opponent.selectedGenerals[ctx.opponent.currentGeneralIndex]]
 
-  // 奇袭 mode: 甘宁 can use black cards as 顺手牵羊
+  // 奇袭 mode: 甘宁 can use black cards as 过河拆桥
   const hasQixi = isPlayerTurn && inPlayPhase &&
     playerGeneral?.skills.some(s => s.id === 'qixi')
-  const [qixiMode, setQixiMode] = useState(false)
+  // 武圣: 关羽 can use red cards as 杀
+  const hasWusheng = isPlayerTurn && inPlayPhase &&
+    playerGeneral?.skills.some(s => s.id === 'wusheng')
   const inZhihengPrompt = pendingSkillId === 'zhiheng'
   const hasLongdan = playerGeneral?.skills.some(s => s.id === 'longdan') ?? false
   const hasPaoxiao = playerGeneral?.skills.some(s => s.id === 'paoxiao') ?? false
@@ -169,12 +171,6 @@ export default function GameBoard({ actor }: Props) {
   }
 
   function getDisabledReason(card: Card): string {
-    if (qixiMode) {
-      return card.suit === 'spade' || card.suit === 'club'
-        ? ''
-        : '奇袭状态下只能选择黑色手牌'
-    }
-
     if (inNullifyPrompt) {
       return card.id.startsWith('wuxie') ? '' : '当前只能使用无懈可击'
     }
@@ -205,13 +201,6 @@ export default function GameBoard({ actor }: Props) {
       return {}
     }
 
-    if (qixiMode) {
-      const enabled = (card.suit === 'spade' || card.suit === 'club') && canUseStealOrDiscardTrick
-      return enabled
-        ? { highlighted: true }
-        : { disabled: true, reason: getDisabledReason(card) }
-    }
-
     if (inNullifyPrompt) {
       const enabled = card.id.startsWith('wuxie') && canNullifyPendingEffect(ctx.pendingEffect)
       return enabled
@@ -234,6 +223,7 @@ export default function GameBoard({ actor }: Props) {
 
     const usable =
       (card.subtype === 'kill' && canPlayKill) ||
+      (card.subtype === 'dodge' && hasLongdan && canPlayKill) ||
       (card.subtype === 'peach' && ctx.player.currentHp < ctx.player.maxHp) ||
       card.subtype === 'duel' ||
       card.subtype === 'wuzhong' ||
@@ -242,7 +232,9 @@ export default function GameBoard({ actor }: Props) {
       card.id.startsWith('shuiyan') ||
       card.id.startsWith('bingliang') ||
       card.id.startsWith('leyou') ||
-      ((card.subtype === 'shunqian' || card.subtype === 'guohe') && canUseStealOrDiscardTrick)
+      ((card.subtype === 'shunqian' || card.subtype === 'guohe') && canUseStealOrDiscardTrick) ||
+      (!!hasQixi && (card.suit === 'spade' || card.suit === 'club') && canUseStealOrDiscardTrick) ||
+      (!!hasWusheng && (card.suit === 'heart' || card.suit === 'diamond') && canPlayKill)
 
     return usable ? {} : { disabled: true, reason: getDisabledReason(card) }
   }
@@ -307,6 +299,16 @@ export default function GameBoard({ actor }: Props) {
     return () => clearTimeout(timer)
   }, [actor, ctx.currentTurn, ctx.pendingJudgeCard, entrySkillNeedsTurnIntro, inJudgeWaitFlip, showEntrySkill])
 
+  // 仁王盾: auto-block black kills without requiring player to click "不出闪"
+  useEffect(() => {
+    if (!inWaitingResponse || ctx.pendingEffect?.type !== 'kill' || ctx.pendingEffect.target !== 'player') return
+    const killCard = ctx.pendingEffect.card
+    const isBlackKill = killCard.suit === 'spade' || killCard.suit === 'club'
+    if (!isBlackKill || ctx.player.armor?.id !== 'renwang-dun') return
+    const timer = setTimeout(() => actor.send({ type: 'RESPOND_PASS' }), 300)
+    return () => clearTimeout(timer)
+  }, [actor, inWaitingResponse, ctx.pendingEffect, ctx.player.armor])
+
   const hasZhangba = isPlayerTurn && inPlayPhase && ctx.player.weapon?.id === 'zhangba-shemao'
 
   function handleCardSelect(card: Card) {
@@ -321,15 +323,6 @@ export default function GameBoard({ actor }: Props) {
     if (inLijianPrompt) {
       setTimeout(() => actor.send({ type: 'LIJIAN_DISCARD', card }), 300)
       return
-    }
-    // 奇袭: clicking a black card uses it as 顺手牵羊
-    if (qixiMode) {
-      const isBlack = card.suit === 'spade' || card.suit === 'club'
-      if (isBlack) {
-        setQixiMode(false)
-        setTimeout(() => actor.send({ type: 'QIXI_CARD', card }), 300)
-        return
-      }
     }
     if (inZhihengPrompt) {
       const already = zhihengCards.find(c => c.id === card.id)
@@ -440,7 +433,6 @@ export default function GameBoard({ actor }: Props) {
     const skill = playerGeneral?.skills.find(s => s.id === skillId)
     if (!skill || skill.type !== 'active') return
     actor.send({ type: 'DESELECT_CARD' })
-    setQixiMode(false)
     setZhangbaMode(false)
     setZhangbaCards([])
     setZhihengCards([])
@@ -552,16 +544,6 @@ export default function GameBoard({ actor }: Props) {
           >
             取消
           </button>
-        </>
-      )
-    }
-
-    // 奇袭 mode: click a black card to use as 顺手牵羊
-    if (qixiMode) {
-      return (
-        <>
-          <div className={styles.promptLabel}>【奇袭】：点击一张黑色手牌当作顺手牵羊使用</div>
-          <button className={styles.endTurnBtn} onClick={() => setQixiMode(false)}>取消</button>
         </>
       )
     }
@@ -712,7 +694,6 @@ export default function GameBoard({ actor }: Props) {
         {hasZhangba && !zhangbaMode && (
           <button className={styles.playBtn} onClick={() => {
             actor.send({ type: 'DESELECT_CARD' })
-            setQixiMode(false)
             setZhangbaCards([])
             setZhangbaMode(true)
           }}>
@@ -729,9 +710,22 @@ export default function GameBoard({ actor }: Props) {
             装备
           </button>
         )}
-        {hasQixi && !qixiMode && canUseStealOrDiscardTrick && (
-          <button className={styles.playBtn} onClick={() => setQixiMode(true)}>
-            奇袭
+        {hasQixi && ctx.selectedCard && (ctx.selectedCard.suit === 'spade' || ctx.selectedCard.suit === 'club') && canUseStealOrDiscardTrick && (
+          <button className={styles.playBtn} onClick={() => {
+            const card = ctx.selectedCard!
+            actor.send({ type: 'DESELECT_CARD' })
+            setTimeout(() => actor.send({ type: 'QIXI_CARD', card }), 300)
+          }}>
+            过河拆桥
+          </button>
+        )}
+        {hasWusheng && ctx.selectedCard && (ctx.selectedCard.suit === 'heart' || ctx.selectedCard.suit === 'diamond') && canPlayKill && (
+          <button className={styles.playBtn} onClick={() => {
+            const card = ctx.selectedCard!
+            actor.send({ type: 'DESELECT_CARD' })
+            setTimeout(() => actor.send({ type: 'WUSHENG_KILL', card }), 300)
+          }}>
+            杀
           </button>
         )}
         {isPlayerTurn && inPlayPhase && (
@@ -739,7 +733,6 @@ export default function GameBoard({ actor }: Props) {
             setZhangbaMode(false)
             setZhangbaCards([])
             setZhihengCards([])
-            setQixiMode(false)
             setPendingSkillId(null)
             actor.send({ type: 'END_TURN' })
           }}>
@@ -876,18 +869,6 @@ export default function GameBoard({ actor }: Props) {
             )}
           </div>
 
-          <div className={styles.discardPile}>
-            {ctx.discardPile.length > 0 && (
-              <div
-                className={styles.topDiscard}
-                onClick={() => setShowDiscardViewer(true)}
-                title="点击查看全部弃牌"
-              >
-                {ctx.discardPile[ctx.discardPile.length - 1].name}
-              </div>
-            )}
-            <div className={styles.deckLabel}>弃牌({ctx.discardPile.length})</div>
-          </div>
         </div>
 
         {/* Trick target picker overlay */}

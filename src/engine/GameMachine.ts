@@ -425,7 +425,8 @@ export type GameEvent =
   | { type: 'USE_ZHIHENG'; cards: Card[] }
   | { type: 'USE_PEACH_RESCUE'; card: Card }  // 濒死救援: use peach to survive
   | { type: 'SKIP_PEACH_RESCUE' }             // 濒死救援: decline peach, general dies
-  | { type: 'QIXI_CARD'; card: Card }         // 甘宁奇袭: use black card as 顺手牵羊
+  | { type: 'QIXI_CARD'; card: Card }         // 甘宁奇袭: use black card as 过河拆桥
+  | { type: 'WUSHENG_KILL'; card: Card }      // 关羽武圣: use red card as 杀
   | { type: 'JUSHOU_DISCARD'; card: Card }    // 张飞据守: discard to negate damage
   | { type: 'JUSHOU_SKIP' }                   // 张飞据守: take the damage
   | { type: 'GUICAI_REPLACE'; card: Card }    // 司马懿鬼才: replace judge card
@@ -534,6 +535,35 @@ export const gameMachine = setup({
         selectedCard: null,
         lastPlayedCard: event.card,
         log: [...newCtx.log, `${who === 'player' ? '玩家' : 'AI'} 使用了【杀】${hasWushuang ? '（无双：需2张闪）' : ''}${hasQinggang ? '（青釭剑：不能出闪）' : ''}`],
+      };
+    }),
+
+    // 关羽武圣: use any red card as 杀
+    playWushengKill: assign(({ context, event }) => {
+      if (event.type !== 'WUSHENG_KILL') return {};
+      const who = context.currentTurn;
+      const target = who === 'player' ? 'opponent' : 'player';
+      const newCtx = discardCard(context, who, event.card);
+      const hasWushuang = hasSkill(context, who, 'wushuang');
+      const hasQinggang = newCtx[who].weapon?.id === 'qinggang-jian';
+      return {
+        ...newCtx,
+        [who]: {
+          ...newCtx[who],
+          killCount: newCtx[who].killCount + 1,
+        },
+        pendingEffect: {
+          type: 'kill' as const,
+          source: who,
+          target,
+          card: event.card,
+          damage: 1,
+          dodgesRequired: hasWushuang ? 2 : 1,
+          qingangActive: hasQinggang ? true : undefined,
+        },
+        selectedCard: null,
+        lastPlayedCard: event.card,
+        log: [...newCtx.log, `玩家【武圣】：将红色牌当【杀】使用${hasWushuang ? '（无双：需2张闪）' : ''}${hasQinggang ? '（青釭剑：不能出闪）' : ''}`],
       };
     }),
 
@@ -888,8 +918,10 @@ export const gameMachine = setup({
                 PLAY_CARD: [
                   {
                     guard: ({ event, context }) => {
-                      if (event.card.subtype !== 'kill') return false;
                       const who = context.currentTurn;
+                      const isKill = event.card.subtype === 'kill';
+                      const isDodgeAsKill = event.card.subtype === 'dodge' && hasSkill(context, who, 'longdan');
+                      if (!isKill && !isDodgeAsKill) return false;
                       const active = context[who];
                       const hasLiannu = active.weapon?.id === 'zhuge-liannu';
                       const hasPaoxiao = hasSkill(context, who, 'paoxiao');
@@ -1147,6 +1179,23 @@ export const gameMachine = setup({
                     if (event.type !== 'QIXI_CARD') return {};
                     return setupGuohe(context, context.currentTurn, event.card);
                   }),
+                },
+                // 武圣: use a red card as 杀
+                WUSHENG_KILL: {
+                  guard: ({ context, event }) => {
+                    if (event.type !== 'WUSHENG_KILL') return false;
+                    const who = context.currentTurn;
+                    if (!hasSkill(context, who, 'wusheng')) return false;
+                    const active = context[who];
+                    const isRed = event.card.suit === 'heart' || event.card.suit === 'diamond';
+                    const isInHand = active.hand.some(c => c.id === event.card.id);
+                    if (!isRed || !isInHand) return false;
+                    const hasLiannu = active.weapon?.id === 'zhuge-liannu';
+                    const hasPaoxiao = hasSkill(context, who, 'paoxiao');
+                    return hasLiannu || hasPaoxiao || active.killCount < 1;
+                  },
+                  target: 'waitingResponse',
+                  actions: 'playWushengKill',
                 },
                 USE_ZHIHENG: {
                   target: 'idle',
